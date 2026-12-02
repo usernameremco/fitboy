@@ -524,7 +524,11 @@ let ac=null;function beep(f,d){try{ac=ac||new (window.AudioContext||window.webki
 // speler
 const W={i:0,phase:"work",rem:10,play:true,start:0,elapsed:0,speed:1};let raf=0,last=0;
 function setSpeedLabel(){$("b-speed").textContent=W.speed<1?"Leertempo":"Workouttempo";}
-function startWorkout(i){setWk();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("work");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+let WL=null,inWorkout=false;
+async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
+function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
+function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("work");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))]).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
  else $("msg").textContent="Het 3D-figuur kon niet laden.";}
@@ -540,7 +544,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
-function finish(){cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
+function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
  const fresh=S.set.filter(k=>!S.tried.includes(k));const q=questToday();const qok=!S.quests[tIso]&&q.ok({paused:W.paused,slow:W.slow,hour:new Date().getHours(),set:S.set,fresh:fresh.length});
  const stNow=streak();const lines=[["Workout klaar",100],...(nRounds()>1?[[`Extra ronde${nRounds()>2?"s":""}`,50*(nRounds()-1)]]:[]),[`Streakbonus (${stNow} ${stNow===1?"dag":"dagen"})`,10*Math.min(stNow,10)]];
  if(fresh.length)lines.push([`Nieuwe oefening${fresh.length>1?"en":""}`,25*fresh.length]);if(qok){lines.push(["Dagopdracht",50]);S.quests[tIso]=q.k;}
@@ -572,7 +576,7 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
 $("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);});
 $("b-next").addEventListener("click",()=>{if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
 $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else if(W.i>0){W.i--;enter("work");}else enter("work");});
-$("b-close").addEventListener("click",()=>{cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
+$("b-close").addEventListener("click",()=>{wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
 $("b-speed").addEventListener("click",()=>{W.speed=W.speed<1?1:0.75;setSpeedLabel();window.FB3D&&FB3D.speed(W.speed);});
 window.FBUI={renderPlan};renderPlan();
 }
