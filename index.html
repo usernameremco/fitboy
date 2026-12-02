@@ -563,20 +563,21 @@ let WL=null,inWorkout=false;
 async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
-function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("work");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))]).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
  else $("msg").textContent="Het 3D-figuur kon niet laden.";}
-function enter(ph){W.phase=ph;W.rem=ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
- if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;}
+function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;
+ if(ph==="ready"){const e=EX[W.i];$("s-play").classList.add("rest");$("pl-cnt").innerHTML=`<span class="restlbl">Maak je klaar</span>`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("pl-phase").textContent="Ga alvast in de startpositie staan";$("restchip").innerHTML="";sayK(["start",exKey(e)]);$("rg").setAttribute("stroke","url(#gr)");$("rg-track").setAttribute("stroke","#4a3505");W.fromReady=true;apply3D();return;}const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
+ if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.fromReady?["go"]:W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
  else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";sayK(nr?[nx.round>=3?"round3":"round2",exKey(nx)]:["rest_next",exKey(nx)]);}
  $("rg").setAttribute("stroke",ph==="work"?"url(#gw)":"url(#gr)");{const n=S.set.length,b0=Math.floor(W.i/n)*n;$("dots").innerHTML=EX.slice(b0,b0+n).map((x,jj)=>{const j=b0+jj;return `<i class="${j<W.i||(j===W.i&&ph==="rest")?"d":j===W.i?"c":""}"></i>`}).join("");}$("rg-track").setAttribute("stroke",ph==="work"?"#1E3A8A":"#4a3505");apply3D();}
-function apply3D(){if(!window.FB3D||!FB3D.ready||!FB3D.has((W.phase==="work"?EX[W.i]:EX[W.i+1]).k))return;const ex=W.phase==="work"?EX[W.i]:EX[W.i+1];FB3D.show(ex,W.phase==="rest",W.speed);FB3D.outfit(S.outfit);}
+function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
   if(after!==before&&after<=3&&after>0)beep(after===1?880:660);
   if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayK(["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayK(["ten"]);}}
-  if(W.rem<=0){if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}enter("rest");}else{W.i++;enter("work");}}}
+  if(W.rem<=0){if(W.phase==="ready"){enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}enter("rest");}else{W.i++;enter("work");}}}
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
@@ -610,7 +611,7 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
  const cols=["#C6F432","#4C8BFF","#FFB020","#FF6B81","#FFFFFF"];const P=Array.from({length:50},()=>({x:r.width/2,y:r.height*0.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();const f=t=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}if(t-t0<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);};requestAnimationFrame(f);}
 $("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;sayK([W.play?"resume":"paused"]);$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);});
-$("b-next").addEventListener("click",()=>{if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
+$("b-next").addEventListener("click",()=>{if(W.phase==="ready"){enter("work");return;}if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
 $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else if(W.i>0){W.i--;enter("work");}else enter("work");});
 $("b-close").addEventListener("click",()=>{wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
 $("b-speed").addEventListener("click",()=>{W.speed=W.speed<1?1:0.75;setSpeedLabel();window.FB3D&&FB3D.speed(W.speed);});
