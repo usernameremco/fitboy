@@ -176,6 +176,9 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 /* weggehaald: elementen zonder toegevoegde waarde */
 #week,#card-ic,.ex .t small,#dots,.done .stat,.chal .tr,#p-bars,#p-week,#s-progress .sec:has(#p-bars),.row:has(#t-demo){display:none!important}
 .wk h2{font-size:22px}.ex .t{display:flex;align-items:center}
+.addx{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed var(--line);border-radius:14px;color:var(--fb-blue);font-weight:600}.addx[disabled]{opacity:.4}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:12px;background:var(--surface-2);font-weight:600;color:var(--ink)}.seg button.on{background:var(--fb-blue);color:#fff}
+.slot .rm{width:40px;height:40px;border-radius:12px;color:var(--muted);font-size:20px}.slot .rm[disabled]{opacity:.25}
 @media (prefers-reduced-motion:reduce){.herofig{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -208,9 +211,13 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 
 <p class="sub" style="padding:0 16px">Tik op een plek en kies een oefening.</p>
 <div class="sec" id="slots"></div>
+<div class="sec"><button class="addx" id="b-add">+ Oefening toevoegen</button></div>
+<div class="sec"><h3 style="font-size:18px">Tijd per oefening</h3><div class="seg" id="seg-work"></div>
+<h3 style="font-size:18px;margin-top:18px">Rust ertussen</h3><div class="seg" id="seg-rest"></div>
+<p class="sub" id="ed-total" style="margin-top:12px"></p></div>
 <div class="sec"><h3 id="lib-h" style="font-size:18px">Kies een oefening voor plek 1</h3></div>
 <div class="lib" id="lib"></div>
-<div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaardset terugzetten</button></div>
+<div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaard terugzetten (5 oefeningen, 40/20 s)</button></div>
 </section>
 
 <section class="scr" id="s-progress" aria-label="Progress">
@@ -440,13 +447,13 @@ const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem("fitboy")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("fitboy",JSON.stringify(v))}catch(e){}}};
 const DEMO=/[?&]demo/.test(location.search);
 let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:true,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
-if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length!==5||!S.set.every(k=>EXD[k]))S.set=DEF.slice();S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
+if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=40;if(![10,15,20,30].includes(S.restT))S.restT=20;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
 S.rest=S.rest||[];S.done=S.done||{};S.badges=S.badges||[];S.wk="full";
 function setWk(){S.wk="full";EX=[];const R=Math.min(S.rounds,lvIdx(S.xp)>=RND_LV[2]?3:lvIdx(S.xp)>=RND_LV[1]?2:1);for(let r=1;r<=R;r++)for(const k of S.set)EX.push(Object.assign(exInfo(k),{round:r}));}
 const save=()=>store.set(S);
 const iso=d=>d.toISOString().slice(0,10);const today=new Date();const tIso=iso(today);
 const PLAY=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`,PAUSE=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
-const WORK=()=>DEMO?8:40,REST=()=>DEMO?4:20;
+const WORK=()=>DEMO?8:S.workT||40,REST=()=>DEMO?4:S.restT||20;
 const dayNo=d=>Math.floor(new Date(iso(d)).getTime()/864e5);
 const questToday=()=>QUESTS[dayNo(today)%QUESTS.length];
 setWk();
@@ -487,7 +494,7 @@ function renderPlan(){const mon=new Date(today);mon.setDate(today.getDate()-((to
  $("lvl").innerHTML=`<span class="no">Lvl ${li+1} · ${LV[li][1]}</span><span class="xb"><i style="width:${hi>lo?((S.xp-lo)/(hi-lo)*100).toFixed(0):100}%"></i></span><span class="xt">${hi>lo?`${S.xp-lo}/${hi-lo} XP`:"Max"}</span>`;
  const q=questToday(),qd=S.quests[tIso];$("quest").className="quest"+(qd?" ok":"");$("quest").innerHTML=`<div class="qi">${qd?ICN.Q.done:ICN.Q[q.ic]}</div><div><small>Dagopdracht · +50 XP</small><b>${q.t}</b>${qd?`<small>Gehaald! Kom morgen terug voor een nieuwe.</small>`:""}</div>`;$("card-ic").innerHTML=art(S.wk,52);$("card-ic").style.background=ICONS[S.wk].c;
  const rb=$("b-rest");const doneToday=active(tIso);rb.disabled=doneToday||restThisWeek()>=2;rb.textContent=S.days.includes(tIso)?"Vandaag al getraind":S.rest.includes(tIso)?"Rustdag genomen. Streak blijft staan.":restThisWeek()>=2?"Je hebt deze week al 2 rustdagen":"Vandaag een rustdag nemen";
- setWk();let secs=EX.length*WORK();for(let i=0;i<EX.length-1;i++)secs+=restAfter(i);$("meta").textContent=`${S.set.length} oefeningen${nRounds()>1?` × ${nRounds()} rondes`:""} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} min`;
+ setWk();let secs=EX.length*WORK();for(let i=0;i<EX.length-1;i++)secs+=restAfter(i);$("meta").textContent=`${S.set.length} oefeningen${nRounds()>1?` × ${nRounds()} rondes`:""} · ${WORK()}/${REST()} s · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} min`;
  $("list").innerHTML=S.set.map((k,i)=>{const e=exInfo(k);return `<div class="exr"><button class="ex" data-start="${i}"><span class="pic"><svg viewBox="0 0 120 84" aria-hidden="true">${XI[k]}</svg></span><span class="t">${e.n}<small></small></span></button><button class="lvc l${e.lv}" data-lvc="${k}" aria-label="Niveau ${LVN[e.lv]}, tik om te wisselen">${LVN[e.lv]}</button></div>`}).join("");
  const lq=lvIdx(S.xp);$("rounds").style.display=lq<RND_LV[1]?"none":"";$("rounds").innerHTML=`Rondes`+[1,2,3].map(r=>{const lk=lq<RND_LV[r-1];return `<button class="${S.rounds===r?"on":""}" data-rounds="${r}" ${lk?"disabled":""} aria-label="${r} rondes${lk?`, vanaf level ${RND_LV[r-1]+1}`:""}">${lk?ICN.LOCK()+" ":""}${r}</button>`}).join("")+(lq<RND_LV[1]?`<span style="margin-left:4px">2e ronde vanaf level ${RND_LV[1]+1}</span>`:"");}
 function renderProgress(){$("p-streak").textContent=streak();$("p-total").textContent=S.total;$("p-min").textContent=Math.round(S.minutes);
@@ -509,7 +516,11 @@ function renderProfile(){const li=lvIdx(S.xp);$("outfits").innerHTML=OUT.map(o=>
 
 let SEL=0;
 function renderEdit(){const icn=k=>`<svg viewBox="0 0 120 84" aria-hidden="true">${XI[k]}</svg>`;
- $("slots").innerHTML=S.set.map((k,i)=>`<div class="slot${i===SEL?" sel":""}"><span class="pic">${icn(k)}</span><button class="nm" data-slot="${i}">${EXD[k].n}<small>Plek ${i+1}${i===SEL?" · kies hieronder":""}</small></button><button class="mv" data-up="${i}" ${i===0?"disabled":""} aria-label="Omhoog">▲</button><button class="mv" data-dn="${i}" ${i===4?"disabled":""} aria-label="Omlaag">▼</button></div>`).join("");
+ $("slots").innerHTML=S.set.map((k,i)=>`<div class="slot${i===SEL?" sel":""}"><span class="pic">${icn(k)}</span><button class="nm" data-slot="${i}">${EXD[k].n}<small>Plek ${i+1}${i===SEL?" · kies hieronder":""}</small></button><button class="mv" data-up="${i}" ${i===0?"disabled":""} aria-label="Omhoog">▲</button><button class="mv" data-dn="${i}" ${i===S.set.length-1?"disabled":""} aria-label="Omlaag">▼</button><button class="rm" data-rm="${i}" ${S.set.length<=3?"disabled":""} aria-label="Verwijderen">×</button></div>`).join("");
+ $("b-add").disabled=S.set.length>=12;$("b-add").textContent=S.set.length>=12?"Maximaal 12 oefeningen":"+ Oefening toevoegen";
+ $("seg-work").innerHTML=[20,30,40,45,60].map(v=>`<button class="${(S.workT||40)===v?"on":""}" data-wt="${v}">${v} s</button>`).join("");
+ $("seg-rest").innerHTML=[10,15,20,30].map(v=>`<button class="${(S.restT||20)===v?"on":""}" data-rt="${v}">${v} s</button>`).join("");
+ {const n=S.set.length,t=n*(S.workT||40)+(n-1)*(S.restT||20);$("ed-total").textContent=`${n} oefeningen · totaal ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} min per ronde`;}
  $("lib-h").textContent=`Kies een oefening voor plek ${SEL+1}`;
  $("lib").innerHTML=Object.keys(EXD).map(k=>`<button class="${S.set[SEL]===k?"in":""}" data-pick="${k}"><div class="pic">${icn(k)}</div>${EXD[k].n}</button>`).join("");}
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("tabs").style.display=(id==="s-play"||id==="s-done"||id==="s-edit")?"none":"grid";}
@@ -524,12 +535,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.slot){SEL=+b.dataset.slot;renderEdit();}
  else if(b.dataset.up){const i=+b.dataset.up;[S.set[i-1],S.set[i]]=[S.set[i],S.set[i-1]];SEL=i-1;save();setWk();renderEdit();}
  else if(b.dataset.dn){const i=+b.dataset.dn;[S.set[i+1],S.set[i]]=[S.set[i],S.set[i+1]];SEL=i+1;save();setWk();renderEdit();}
- else if(b.dataset.pick){S.set[SEL]=b.dataset.pick;SEL=Math.min(4,SEL+1);save();setWk();renderEdit();}
+ else if(b.dataset.pick){S.set[SEL]=b.dataset.pick;SEL=Math.min(S.set.length-1,SEL+1);save();setWk();renderEdit();}
+ else if(b.dataset.rm){if(S.set.length>3){S.set.splice(+b.dataset.rm,1);SEL=Math.min(SEL,S.set.length-1);save();setWk();renderEdit();}}
+ else if(b.id==="b-add"){if(S.set.length<12){S.set.push(S.set[S.set.length-1]);SEL=S.set.length-1;save();setWk();renderEdit();setTimeout(()=>$("lib-h").scrollIntoView({behavior:"smooth",block:"start"}),50);}}
+ else if(b.dataset.wt){S.workT=+b.dataset.wt;save();setWk();renderEdit();}
+ else if(b.dataset.rt){S.restT=+b.dataset.rt;save();setWk();renderEdit();}
  else if(b.dataset.start)startWorkout(+b.dataset.start);
  else if(b.dataset.outfit){S.outfit=b.dataset.outfit;save();renderProfile();window.FB3D&&FB3D.outfit(S.outfit);}});
 [["t-learn","learn"],["t-voice","voice"],["t-demo","demo"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S[k]=!S[k];save();renderProfile();}));
 $("reset").addEventListener("click",()=>{S.days=[];S.rest=[];S.total=0;S.minutes=0;S.done={};S.badges=[];S.xp=0;S.quests={};S.tried=[];S.lvlx={};S.rounds=1;S.rpe=[];save();renderProgress();});
-$("b-def").addEventListener("click",()=>{S.set=DEF.slice();SEL=0;save();setWk();renderEdit();});
+$("b-def").addEventListener("click",()=>{S.set=DEF.slice();S.workT=40;S.restT=20;SEL=0;save();setWk();renderEdit();});
 $("b-rest").addEventListener("click",()=>{if(active(tIso)||restThisWeek()>=2)return;S.rest.push(tIso);checkBadges();save();renderPlan();});
 // stem
 function nlVoices(){try{return speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));}catch(e){return[];}}
@@ -583,7 +598,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  raf=requestAnimationFrame(tick);}
 function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
  const fresh=S.set.filter(k=>!S.tried.includes(k));const q=questToday();const qok=!S.quests[tIso]&&q.ok({paused:W.paused,slow:W.slow,hour:new Date().getHours(),set:S.set,fresh:fresh.length});
- const stNow=streak();const lines=[["Workout klaar",100],...(nRounds()>1?[[`Extra ronde${nRounds()>2?"s":""}`,50*(nRounds()-1)]]:[]),[`Streakbonus (${stNow} ${stNow===1?"dag":"dagen"})`,10*Math.min(stNow,10)]];
+ const stNow=streak();const baseXP=Math.min(250,Math.max(50,Math.round(S.set.length*(S.workT||40)/2/5)*5));const lines=[["Workout klaar",baseXP],...(nRounds()>1?[[`Extra ronde${nRounds()>2?"s":""}`,50*(nRounds()-1)]]:[]),[`Streakbonus (${stNow} ${stNow===1?"dag":"dagen"})`,10*Math.min(stNow,10)]];
  if(fresh.length)lines.push([`Nieuwe oefening${fresh.length>1?"en":""}`,25*fresh.length]);if(qok){lines.push(["Dagopdracht",50]);S.quests[tIso]=q.k;}
  S.tried=[...new Set([...S.tried,...S.set])];const gain=lines.reduce((a,l)=>a+l[1],0);const lv0=lvIdx(S.xp);S.xp+=gain;const lv1=lvIdx(S.xp);
  const nb=checkBadges();save();
