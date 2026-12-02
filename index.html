@@ -179,6 +179,10 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .addx{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed var(--line);border-radius:14px;color:var(--fb-blue);font-weight:600}.addx[disabled]{opacity:.4}
 .seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:12px;background:var(--surface-2);font-weight:600;color:var(--ink)}.seg button.on{background:var(--fb-blue);color:#fff}
 .slot .rm{width:40px;height:40px;border-radius:12px;color:var(--muted);font-size:20px}.slot .rm[disabled]{opacity:.25}
+.lt{position:relative}.lt>button:first-child{width:100%}.ldel{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--muted);font-size:17px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.newx{background:transparent!important;border:1.5px dashed var(--line);border-radius:var(--r-md);padding:8px 6px 10px;font-size:13px;font-weight:600;color:var(--fb-blue)}.newx .pic{display:grid;place-items:center}
+.cform{margin-top:8px}.fl{display:block;font-weight:600;font-size:14px;margin-top:10px}.fl input,.fl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:500 16px Inter,system-ui;resize:none}
+.cov{position:absolute;inset:14%;border-radius:50%;display:none;place-items:center;text-align:center;background:radial-gradient(circle,#1B2B4D,#0E1A30);z-index:2}.stage.custom .cov{display:grid}.cov svg{width:120px;height:84px}.cov p{color:var(--nmuted);font-size:13px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.herofig{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -217,6 +221,11 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <p class="sub" id="ed-total" style="margin-top:12px"></p></div>
 <div class="sec"><h3 id="lib-h" style="font-size:18px">Kies een oefening voor plek 1</h3></div>
 <div class="lib" id="lib"></div>
+<div class="sec cform" id="cform" hidden><h3 style="font-size:18px">Eigen oefening</h3>
+<label class="fl">Naam<input id="cf-n" maxlength="30" placeholder="Bijvoorbeeld: Lunges" autocomplete="off"></label>
+<label class="fl">Aanwijzing <span class="sub">(optioneel)</span><textarea id="cf-c" maxlength="140" rows="2" placeholder="Bijvoorbeeld: Grote stap naar voren, knie boven je enkel."></textarea></label>
+<p class="sub" style="margin:4px 0 10px">Bij een eigen oefening doet Fitboy niets voor. De coach noemt alleen de naam.</p>
+<div style="display:flex;gap:8px"><button class="cta" id="cf-save" style="flex:1">Toevoegen</button><button class="restbtn" id="cf-cancel" style="margin:0">Annuleren</button></div></div>
 <div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaard terugzetten (5 oefeningen, 40/20 s)</button></div>
 </section>
 
@@ -251,7 +260,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <span id="restchip"></span>
 <button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
 <div class="pc"><div class="dots" id="dots"></div><div class="cnt" id="pl-cnt"></div><h2 id="pl-name"></h2></div>
-<div class="stage" id="stage"><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
+<div class="stage" id="stage"><div class="cov" id="cov"></div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
 <svg class="rg" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><circle id="rg-track" cx="150" cy="150" r="142" fill="none" stroke="#1E3A8A" stroke-width="10"/><circle id="rg" cx="150" cy="150" r="142" fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="892.2" stroke-dashoffset="0"/></svg>
 <div class="msg" id="msg"><div>Fitboy warmt op…<div class="load"><i id="loadbar"></i></div></div></div></div>
 <div class="phase" id="pl-phase"></div>
@@ -447,8 +456,13 @@ const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem("fitboy")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("fitboy",JSON.stringify(v))}catch(e){}}};
 const DEMO=/[?&]demo/.test(location.search);
 let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:true,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
-if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=40;if(![10,15,20,30].includes(S.restT))S.restT=20;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
+if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=40;if(![10,15,20,30].includes(S.restT))S.restT=20;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
 S.rest=S.rest||[];S.done=S.done||{};S.badges=S.badges||[];S.wk="full";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+S.custom=Array.isArray(S.custom)?S.custom:[];
+function mergeCustom(){for(const k of Object.keys(EXD))if(EXD[k].custom)delete EXD[k];for(const c of S.custom)EXD[c.id]={n:c.n,cue:c.cue||"",floor:false,lock:true,custom:true};}
+mergeCustom();if(!S.set.every(k=>EXD[k]))S.set=S.set.map(k=>EXD[k]?k:"jumping_jacks_2");
+function xi(k){if(XI[k])return XI[k];const ch=esc((EXD[k]&&EXD[k].n||"?").trim().charAt(0).toUpperCase());return `<circle cx="60" cy="42" r="30" fill="#fff" fill-opacity=".14"/><text x="60" y="54" text-anchor="middle" font-family="Outfit,system-ui" font-weight="800" font-size="34" fill="#C6F432">${ch}</text>`;}
 function setWk(){S.wk="full";EX=[];const R=Math.min(S.rounds,lvIdx(S.xp)>=RND_LV[2]?3:lvIdx(S.xp)>=RND_LV[1]?2:1);for(let r=1;r<=R;r++)for(const k of S.set)EX.push(Object.assign(exInfo(k),{round:r}));}
 const save=()=>store.set(S);
 const iso=d=>d.toISOString().slice(0,10);const today=new Date();const tIso=iso(today);
@@ -495,7 +509,7 @@ function renderPlan(){const mon=new Date(today);mon.setDate(today.getDate()-((to
  const q=questToday(),qd=S.quests[tIso];$("quest").className="quest"+(qd?" ok":"");$("quest").innerHTML=`<div class="qi">${qd?ICN.Q.done:ICN.Q[q.ic]}</div><div><small>Dagopdracht · +50 XP</small><b>${q.t}</b>${qd?`<small>Gehaald! Kom morgen terug voor een nieuwe.</small>`:""}</div>`;$("card-ic").innerHTML=art(S.wk,52);$("card-ic").style.background=ICONS[S.wk].c;
  const rb=$("b-rest");const doneToday=active(tIso);rb.disabled=doneToday||restThisWeek()>=2;rb.textContent=S.days.includes(tIso)?"Vandaag al getraind":S.rest.includes(tIso)?"Rustdag genomen. Streak blijft staan.":restThisWeek()>=2?"Je hebt deze week al 2 rustdagen":"Vandaag een rustdag nemen";
  setWk();let secs=EX.length*WORK();for(let i=0;i<EX.length-1;i++)secs+=restAfter(i);$("meta").textContent=`${S.set.length} oefeningen${nRounds()>1?` × ${nRounds()} rondes`:""} · ${WORK()}/${REST()} s · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} min`;
- $("list").innerHTML=S.set.map((k,i)=>{const e=exInfo(k);return `<div class="exr"><button class="ex" data-start="${i}"><span class="pic"><svg viewBox="0 0 120 84" aria-hidden="true">${XI[k]}</svg></span><span class="t">${e.n}<small></small></span></button><button class="lvc l${e.lv}" data-lvc="${k}" aria-label="Niveau ${LVN[e.lv]}, tik om te wisselen">${LVN[e.lv]}</button></div>`}).join("");
+ $("list").innerHTML=S.set.map((k,i)=>{const e=exInfo(k);return `<div class="exr"><button class="ex" data-start="${i}"><span class="pic"><svg viewBox="0 0 120 84" aria-hidden="true">${xi(k)}</svg></span><span class="t">${esc(e.n)}<small></small></span></button>${EXD[k].custom?`<span class="lvc l1" style="border-style:dashed">Eigen</span>`:`<button class="lvc l${e.lv}" data-lvc="${k}" aria-label="Niveau ${LVN[e.lv]}, tik om te wisselen">${LVN[e.lv]}</button>`}</div>`}).join("");
  const lq=lvIdx(S.xp);$("rounds").style.display=lq<RND_LV[1]?"none":"";$("rounds").innerHTML=`Rondes`+[1,2,3].map(r=>{const lk=lq<RND_LV[r-1];return `<button class="${S.rounds===r?"on":""}" data-rounds="${r}" ${lk?"disabled":""} aria-label="${r} rondes${lk?`, vanaf level ${RND_LV[r-1]+1}`:""}">${lk?ICN.LOCK()+" ":""}${r}</button>`}).join("")+(lq<RND_LV[1]?`<span style="margin-left:4px">2e ronde vanaf level ${RND_LV[1]+1}</span>`:"");}
 function renderProgress(){$("p-streak").textContent=streak();$("p-total").textContent=S.total;$("p-min").textContent=Math.round(S.minutes);
  const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));$("p-bars").innerHTML=["M","D","W","D","V","Z","Z"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d);return `<div class="${k===tIso?"t":""}"><i class="${S.days.includes(k)?"y":""}"></i>${l}</div>`}).join("");const w=S.days.filter(d=>{const x=new Date(d);return (today-x)/864e5<7}).length;$("p-week").textContent=`${w} van 7 dagen getraind.`;
@@ -515,14 +529,14 @@ function renderProfile(){const li=lvIdx(S.xp);$("outfits").innerHTML=OUT.map(o=>
  [["t-learn","learn"],["t-voice","voice"],["t-demo","demo"]].forEach(([id,k])=>{$(id).classList.toggle("on",!!S[k]);$(id).setAttribute("aria-checked",!!S[k]);});renderVoices();}
 
 let SEL=0;
-function renderEdit(){const icn=k=>`<svg viewBox="0 0 120 84" aria-hidden="true">${XI[k]}</svg>`;
- $("slots").innerHTML=S.set.map((k,i)=>`<div class="slot${i===SEL?" sel":""}"><span class="pic">${icn(k)}</span><button class="nm" data-slot="${i}">${EXD[k].n}<small>Plek ${i+1}${i===SEL?" · kies hieronder":""}</small></button><button class="mv" data-up="${i}" ${i===0?"disabled":""} aria-label="Omhoog">▲</button><button class="mv" data-dn="${i}" ${i===S.set.length-1?"disabled":""} aria-label="Omlaag">▼</button><button class="rm" data-rm="${i}" ${S.set.length<=3?"disabled":""} aria-label="Verwijderen">×</button></div>`).join("");
+function renderEdit(){const icn=k=>`<svg viewBox="0 0 120 84" aria-hidden="true">${xi(k)}</svg>`;
+ $("slots").innerHTML=S.set.map((k,i)=>`<div class="slot${i===SEL?" sel":""}"><span class="pic">${icn(k)}</span><button class="nm" data-slot="${i}">${esc(EXD[k].n)}<small>Plek ${i+1}${i===SEL?" · kies hieronder":""}</small></button><button class="mv" data-up="${i}" ${i===0?"disabled":""} aria-label="Omhoog">▲</button><button class="mv" data-dn="${i}" ${i===S.set.length-1?"disabled":""} aria-label="Omlaag">▼</button><button class="rm" data-rm="${i}" ${S.set.length<=3?"disabled":""} aria-label="Verwijderen">×</button></div>`).join("");
  $("b-add").disabled=S.set.length>=12;$("b-add").textContent=S.set.length>=12?"Maximaal 12 oefeningen":"+ Oefening toevoegen";
  $("seg-work").innerHTML=[20,30,40,45,60].map(v=>`<button class="${(S.workT||40)===v?"on":""}" data-wt="${v}">${v} s</button>`).join("");
  $("seg-rest").innerHTML=[10,15,20,30].map(v=>`<button class="${(S.restT||20)===v?"on":""}" data-rt="${v}">${v} s</button>`).join("");
  {const n=S.set.length,t=n*(S.workT||40)+(n-1)*(S.restT||20);$("ed-total").textContent=`${n} oefeningen · totaal ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} min per ronde`;}
  $("lib-h").textContent=`Kies een oefening voor plek ${SEL+1}`;
- $("lib").innerHTML=Object.keys(EXD).map(k=>`<button class="${S.set[SEL]===k?"in":""}" data-pick="${k}"><div class="pic">${icn(k)}</div>${EXD[k].n}</button>`).join("");}
+ $("lib").innerHTML=Object.keys(EXD).map(k=>`<div class="lt"><button class="${S.set[SEL]===k?"in":""}" data-pick="${k}"><div class="pic">${icn(k)}</div>${esc(EXD[k].n)}</button>${EXD[k].custom?`<button class="ldel" data-del="${k}" aria-label="${esc(EXD[k].n)} verwijderen">×</button>`:""}</div>`).join("")+`<button class="newx" data-newx="1"><div class="pic" style="background:transparent;border:1.5px dashed var(--line)"><span style="font:700 26px Outfit;color:var(--fb-blue)">+</span></div>Eigen oefening</button>`;}
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("tabs").style.display=(id==="s-play"||id==="s-done"||id==="s-edit")?"none":"grid";}
 function tab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));show("s-"+t);if(t==="plan")renderPlan();if(t==="progress")renderProgress();if(t==="profile")renderProfile();}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -538,6 +552,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.pick){S.set[SEL]=b.dataset.pick;SEL=Math.min(S.set.length-1,SEL+1);save();setWk();renderEdit();}
  else if(b.dataset.rm){if(S.set.length>3){S.set.splice(+b.dataset.rm,1);SEL=Math.min(SEL,S.set.length-1);save();setWk();renderEdit();}}
  else if(b.id==="b-add"){if(S.set.length<12){S.set.push(S.set[S.set.length-1]);SEL=S.set.length-1;save();setWk();renderEdit();setTimeout(()=>$("lib-h").scrollIntoView({behavior:"smooth",block:"start"}),50);}}
+ else if(b.dataset.newx){$("cform").hidden=false;$("cf-n").value="";$("cf-c").value="";setTimeout(()=>{$("cform").scrollIntoView({behavior:"smooth",block:"center"});$("cf-n").focus();},50);}
+ else if(b.id==="cf-cancel"){$("cform").hidden=true;}
+ else if(b.id==="cf-save"){const n=$("cf-n").value.trim().slice(0,30);if(!n){$("cf-n").focus();return;}const id="c_"+Date.now().toString(36);S.custom.push({id,n,cue:$("cf-c").value.trim().slice(0,140)});mergeCustom();S.set[SEL]=id;$("cform").hidden=true;save();setWk();renderEdit();}
+ else if(b.dataset.del){const k=b.dataset.del;S.custom=S.custom.filter(c=>c.id!==k);mergeCustom();S.set=S.set.map(x=>x===k?"jumping_jacks_2":x);save();setWk();renderEdit();}
  else if(b.dataset.wt){S.workT=+b.dataset.wt;save();setWk();renderEdit();}
  else if(b.dataset.rt){S.restT=+b.dataset.rt;save();setWk();renderEdit();}
  else if(b.dataset.start)startWorkout(+b.dataset.start);
@@ -558,11 +576,11 @@ const VOICE_READY=false;
 function coachKey(){if(!VOICE_READY)return "";return S.coach===undefined?"maarten":S.coach;}
 function speakSys(t){try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="nl-NL";u.rate=0.98;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function sayK(keys,force){if(!S.voice&&!force)return;keys=keys.filter(Boolean);const c=coachKey();
- if(!c){speakSys(keys.map(k=>PHR[k]||"").join(" "));return;}
+ if(!c){speakSys(keys.map(k=>k.startsWith("txt:")?k.slice(4):(PHR[k]||"")).join(" "));return;}
  const id=++AQid;AQ=keys.slice();try{speechSynthesis.cancel();}catch(e){}
- const next=()=>{if(id!==AQid||!AQ.length)return;const k=AQ.shift();AU.onended=next;AU.onerror=()=>{speakSys(PHR[k]||"");setTimeout(next,900);};AU.src="voice/"+c+"/"+k+".mp3";const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{speakSys([k,...AQ].map(x=>PHR[x]||"").join(" "));AQ=[];});};
+ const next=()=>{if(id!==AQid||!AQ.length)return;const k=AQ.shift();if(k.startsWith("txt:")){speakSys(k.slice(4));setTimeout(next,600+k.length*70);return;}AU.onended=next;AU.onerror=()=>{speakSys(PHR[k]||"");setTimeout(next,900);};AU.src="voice/"+c+"/"+k+".mp3";const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{speakSys([k,...AQ].map(x=>PHR[x]||"").join(" "));AQ=[];});};
  next();}
-function exKey(e){const k=slugk(e.n);return PHR[k]?k:null;}
+function exKey(e){const k=slugk(e.n);return PHR[k]?k:"txt:"+e.n;}
 function renderVoices(){const sel=$("v-sel");if(!sel)return;const vs=nlVoices().sort((a,b)=>vScore(b)-vScore(a));const cur=pickVoice();
  const ck=coachKey();sel.innerHTML=(VOICE_READY?COACHES:[]).map(c=>`<option value="coach:${c.k}"${ck===c.k?" selected":""}>${c.n}</option>`).join("")+(vs.length?`<optgroup label="Stemmen van dit toestel">`+vs.map(v=>`<option value="${v.name.replace(/"/g,"&quot;")}"${!ck&&cur&&v.name===cur.name?" selected":""}>${v.name}</option>`).join("")+`</optgroup>`:"");
  $("v-tip").textContent=ck?"Ingesproken door een natuurlijke stem. Werkt ook zonder internet.":"Voorleesstem van je toestel.";}
@@ -580,21 +598,21 @@ function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
 function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
- if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))]).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
+ if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
  else $("msg").textContent="Het 3D-figuur kon niet laden.";}
 function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;
  if(ph==="ready"){const e=EX[W.i];$("s-play").classList.add("rest");$("pl-cnt").innerHTML=`<span class="restlbl">Maak je klaar</span>`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("pl-phase").textContent="Ga alvast in de startpositie staan";$("restchip").innerHTML="";sayK(["start",exKey(e)]);$("rg").setAttribute("stroke","url(#gr)");$("rg-track").setAttribute("stroke","#4a3505");W.fromReady=true;apply3D();return;}const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
  if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.fromReady?["go"]:W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
  else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";sayK(nr?[nx.round>=3?"round3":"round2",exKey(nx)]:["rest_next",exKey(nx)]);}
  $("rg").setAttribute("stroke",ph==="work"?"url(#gw)":"url(#gr)");{const n=S.set.length,b0=Math.floor(W.i/n)*n;$("dots").innerHTML=EX.slice(b0,b0+n).map((x,jj)=>{const j=b0+jj;return `<i class="${j<W.i||(j===W.i&&ph==="rest")?"d":j===W.i?"c":""}"></i>`}).join("");}$("rg-track").setAttribute("stroke",ph==="work"?"#1E3A8A":"#4a3505");apply3D();}
-function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
+function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];const cu=!!(ex&&EXD[ex.base||ex.k]&&EXD[ex.base||ex.k].custom);$("stage").classList.toggle("custom",cu);if(cu){$("cov").innerHTML=`<div><svg viewBox="0 0 120 84">${xi(ex.base||ex.k)}</svg><p>Eigen oefening</p></div>`;if(window.FB3D&&FB3D.ready)FB3D.pause(true);return;}if(window.FB3D&&FB3D.ready&&W.play)FB3D.pause(false);if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
   if(after!==before&&after<=3&&after>0)beep(after===1?880:660);
   if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayK(["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayK(["ten"]);}}
   if(W.rem<=0){if(W.phase==="ready"){enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}enter("rest");}else{W.i++;enter("work");}}}
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
- if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
+ if(W.phase==="work"&&EXD[EX[W.i].base]&&EXD[EX[W.i].base].custom){$("pl-phase").textContent="";}else if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
 function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
  const fresh=S.set.filter(k=>!S.tried.includes(k));const q=questToday();const qok=!S.quests[tIso]&&q.ok({paused:W.paused,slow:W.slow,hour:new Date().getHours(),set:S.set,fresh:fresh.length});
