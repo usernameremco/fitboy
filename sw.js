@@ -1,5 +1,5 @@
 // Fitboy service worker: bewaart de app, het figuur en de animaties, zodat alles ook zonder internet werkt.
-const V="fitboy-v7";
+const V="fitboy-v8";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./fitboy.txt","./body_blauw.jpg","./Ch42_1001_Normal.jpg","./Ch42_1001_Glossiness.jpg","./Ch42_1001_Specular.jpg","./Ch42_1002_Diffuse.png",
  "./jumping_jacks_2.txt","./air_squat.txt","./push_up.txt","./situps.txt","./burpee.txt"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});

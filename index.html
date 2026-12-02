@@ -182,7 +182,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .lt{position:relative}.lt>button:first-child{width:100%}.ldel{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--muted);font-size:17px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .newx{background:transparent!important;border:1.5px dashed var(--line);border-radius:var(--r-md);padding:8px 6px 10px;font-size:13px;font-weight:600;color:var(--fb-blue)}.newx .pic{display:grid;place-items:center}
 .cform{margin-top:8px}.fl{display:block;font-weight:600;font-size:14px;margin-top:10px}.fl input,.fl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:500 16px Inter,system-ui;resize:none}
-.cov{position:absolute;inset:14%;border-radius:50%;display:none;place-items:center;text-align:center;background:radial-gradient(circle,#1B2B4D,#0E1A30);z-index:2}.stage.custom .cov{display:grid}.cov svg{width:120px;height:84px}.cov p{color:var(--nmuted);font-size:13px;margin-top:6px}
+.cov{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:none;z-index:2;background:rgba(11,18,32,.75);color:#fff;font:600 12px Inter,system-ui;padding:5px 10px;border-radius:999px;white-space:nowrap}.stage.custom .cov{display:block}
 @media (prefers-reduced-motion:reduce){.herofig{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -224,7 +224,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <div class="sec cform" id="cform" hidden><h3 style="font-size:18px">Eigen oefening</h3>
 <label class="fl">Naam<input id="cf-n" maxlength="30" placeholder="Bijvoorbeeld: Lunges" autocomplete="off"></label>
 <label class="fl">Aanwijzing <span class="sub">(optioneel)</span><textarea id="cf-c" maxlength="140" rows="2" placeholder="Bijvoorbeeld: Grote stap naar voren, knie boven je enkel."></textarea></label>
-<p class="sub" style="margin:4px 0 10px">Bij een eigen oefening doet Fitboy niets voor. De coach noemt alleen de naam.</p>
+<p class="sub" style="margin:4px 0 10px">Fitboy kan een eigen oefening niet voordoen. Hij danst dan mee om je aan te moedigen. De coach noemt de naam.</p>
 <div style="display:flex;gap:8px"><button class="cta" id="cf-save" style="flex:1">Toevoegen</button><button class="restbtn" id="cf-cancel" style="margin:0">Annuleren</button></div></div>
 <div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaard terugzetten (5 oefeningen, 40/20 s)</button></div>
 </section>
@@ -260,7 +260,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <span id="restchip"></span>
 <button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
 <div class="pc"><div class="dots" id="dots"></div><div class="cnt" id="pl-cnt"></div><h2 id="pl-name"></h2></div>
-<div class="stage" id="stage"><div class="cov" id="cov"></div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
+<div class="stage" id="stage"><div class="cov" id="cov">Geen voorbeeld · Fitboy danst mee</div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
 <svg class="rg" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><circle id="rg-track" cx="150" cy="150" r="142" fill="none" stroke="#1E3A8A" stroke-width="10"/><circle id="rg" cx="150" cy="150" r="142" fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="892.2" stroke-dashoffset="0"/></svg>
 <div class="msg" id="msg"><div>Fitboy warmt op…<div class="load"><i id="loadbar"></i></div></div></div></div>
 <div class="phase" id="pl-phase"></div>
@@ -598,14 +598,14 @@ function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
 function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
- if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
+ if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k))].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
  else $("msg").textContent="Het 3D-figuur kon niet laden.";}
 function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;
  if(ph==="ready"){const e=EX[W.i];$("s-play").classList.add("rest");$("pl-cnt").innerHTML=`<span class="restlbl">Maak je klaar</span>`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("pl-phase").textContent="Ga alvast in de startpositie staan";$("restchip").innerHTML="";sayK(["start",exKey(e)]);$("rg").setAttribute("stroke","url(#gr)");$("rg-track").setAttribute("stroke","#4a3505");W.fromReady=true;apply3D();return;}const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
  if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.fromReady?["go"]:W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
  else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";sayK(nr?[nx.round>=3?"round3":"round2",exKey(nx)]:["rest_next",exKey(nx)]);}
  $("rg").setAttribute("stroke",ph==="work"?"url(#gw)":"url(#gr)");{const n=S.set.length,b0=Math.floor(W.i/n)*n;$("dots").innerHTML=EX.slice(b0,b0+n).map((x,jj)=>{const j=b0+jj;return `<i class="${j<W.i||(j===W.i&&ph==="rest")?"d":j===W.i?"c":""}"></i>`}).join("");}$("rg-track").setAttribute("stroke",ph==="work"?"#1E3A8A":"#4a3505");apply3D();}
-function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];const cu=!!(ex&&EXD[ex.base||ex.k]&&EXD[ex.base||ex.k].custom);$("stage").classList.toggle("custom",cu);if(cu){$("cov").innerHTML=`<div><svg viewBox="0 0 120 84">${xi(ex.base||ex.k)}</svg><p>Eigen oefening</p></div>`;if(window.FB3D&&FB3D.ready)FB3D.pause(true);return;}if(window.FB3D&&FB3D.ready&&W.play)FB3D.pause(false);if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
+function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];const cu=!!(ex&&EXD[ex.base||ex.k]&&EXD[ex.base||ex.k].custom);$("stage").classList.toggle("custom",cu);if(window.FB3D&&FB3D.ready&&W.play)FB3D.pause(false);if(cu){if(window.FB3D&&FB3D.ready&&FB3D.has("salsa"))FB3D.show({k:"salsa",floor:false,lock:true},W.phase!=="work",1);return;}if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
   if(after!==before&&after<=3&&after>0)beep(after===1?880:660);
@@ -654,7 +654,7 @@ window.FBUI={renderPlan};renderPlan();
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 const FILES={model:"fitboy.txt"};
-const SIZES={"fitboy.txt":3745376,"jumping_jacks_2.txt":611068,"air_squat.txt":726420,"push_up.txt":617364,"situps.txt":787240,"burpee.txt":923324,"plank.txt":703616,"bicycle_crunch.txt":468160,"cross_jumps.txt":650944,"quick_steps.txt":1217088,"jump_push_up.txt":525760,"jogging.txt":730048,"circle_crunch.txt":701564,"pike_walk.txt":1223188};
+const SIZES={"fitboy.txt":3745376,"jumping_jacks_2.txt":611068,"air_squat.txt":726420,"push_up.txt":617364,"situps.txt":787240,"burpee.txt":923324,"plank.txt":703616,"bicycle_crunch.txt":468160,"cross_jumps.txt":650944,"quick_steps.txt":1217088,"jump_push_up.txt":525760,"jogging.txt":730048,"circle_crunch.txt":701564,"pike_walk.txt":1223188,"salsa.txt":1501416};
 let THREE,FBXLoader,R,scene,cam,mixer,model,clips={},actions={},cur=null,bodyMats=[],texCache={},paused=false,spd=1,raf=0,canvasEl=null,boot=null,frames={},hips=null,hip0=null,lockXZ=false,handL=null,head=null,curEx=null;
 async function fetchText(url,onBytes){const r=await fetch(url);if(!r.ok)throw new Error(url+" "+r.status);if(!r.body||!r.body.getReader){const t=await r.text();onBytes(t.length);return t;}
  const rd=r.body.getReader();const parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onBytes(value.length);}const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length;}return new TextDecoder().decode(all);}
@@ -721,6 +721,6 @@ const FB3D={ready:false,
 window.FB3D=FB3D;
 </script>
 <script>window.FB_EXD={jumping_jacks_2:{floor:false,lock:true},air_squat:{floor:false,lock:true},push_up:{floor:true,lock:false},situps:{floor:true,lock:false},burpee:{floor:true,lock:false},
- plank:{floor:true,lock:false},bicycle_crunch:{floor:true,lock:false},cross_jumps:{floor:false,lock:true},quick_steps:{floor:false,lock:true},jump_push_up:{floor:true,lock:false},jogging:{floor:false,lock:true},circle_crunch:{floor:true,lock:false},pike_walk:{floor:true,lock:false}};</script>
+ plank:{floor:true,lock:false},bicycle_crunch:{floor:true,lock:false},cross_jumps:{floor:false,lock:true},quick_steps:{floor:false,lock:true},jump_push_up:{floor:true,lock:false},jogging:{floor:false,lock:true},circle_crunch:{floor:true,lock:false},pike_walk:{floor:true,lock:false},salsa:{floor:false,lock:true}};</script>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js");}catch(e){}</script>
 </body></html>
