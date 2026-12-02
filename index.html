@@ -151,6 +151,28 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .rpe{margin:22px auto 0;max-width:320px}.rpe p{margin-bottom:10px;color:#fff;font-weight:600}.rpe .g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .rpe button{background:#18223A;color:#fff;border-radius:14px;padding:12px 8px;font-weight:600;font-size:14px}.rpe button small{display:block;font-weight:400;color:var(--nmuted);font-size:12px;margin-top:2px}
 .rpe .res{background:#18223A;border-radius:14px;padding:12px 14px;text-align:left;font-size:14px;color:#fff;line-height:1.45}
+/* --- rustiger: minder kleurvlakken, meer witruimte, één hoofdactie per scherm --- */
+.hero{padding:calc(env(safe-area-inset-top) + 14px) 20px 60px;border-radius:0 0 28px 28px}
+.hero .deco{display:none}.logo{font-size:22px}.hero h1{font-size:28px;margin-top:14px}
+.herofig{width:88px;height:88px;right:18px;top:calc(env(safe-area-inset-top) + 40px);animation:none;filter:drop-shadow(0 6px 12px rgba(11,31,92,.3))}.herofig .lvt{display:none}
+.lvl{max-width:calc(100% - 104px);margin-top:10px}.week{margin-top:16px}
+.card{margin:-40px 16px 0;padding:20px;box-shadow:0 8px 24px light-dark(rgba(23,45,100,.10),rgba(0,0,0,.35))}
+.desc{display:none}.tdart{margin:14px 0 0}
+.card .cta{margin-top:16px}
+.restbtn{font-weight:500;color:var(--muted);font-size:14px}
+.quest{margin:16px 16px 0;padding:12px 14px;background:transparent;border:1px solid var(--line)}
+.quest .qi{width:36px;height:36px;border-radius:12px}.quest .qi svg{width:20px;height:20px}.quest b{font-size:15px}
+.sec h3{font-size:20px;margin:28px 0 6px}
+.lvc{background:transparent!important;border:1px solid var(--line);color:var(--muted)!important;font-weight:500}
+.lvc.l0{color:#0E8F86!important}.lvc.l2{color:#D9541E!important;border-color:light-dark(#F6C9B5,#6B3420)}
+.ex{padding:10px 0}.ex .pic{width:48px;height:48px;border-radius:14px}.ex .pic svg{width:48px;height:34px}
+.scr.done.on{display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 24px)}
+.done .burst{order:1;width:150px;height:150px;margin:0 auto 10px;left:0;flex:none}.done .badge{inset:22px;font-size:38px;box-shadow:0 0 0 7px rgba(198,244,50,.16)}.done .badge svg{width:30px;height:36px}.done .cheerfig{display:none}
+.done h1{order:2;font-size:32px;margin-top:0}.done #d-line{order:3}.done .stat{order:4}
+.done #d-rpe{order:5;margin-top:18px}.done #d-xp{order:6}.done #d-xpl{order:7}.done #d-lv{order:8}.done #d-new{order:9}.done .cta{order:10;margin-top:22px}
+.xpbig{font-size:30px;margin-top:20px;cursor:pointer}.xpbig small{display:block;font:500 12px Inter,system-ui;color:var(--nmuted);margin-top:2px}
+#d-xpl{display:none}#d-xpl.open{display:flex}
+.newbdg{font-size:13px;padding:6px 12px}.done .rpe{max-width:none;width:100%}.done .lvup{max-width:none}
 @media (prefers-reduced-motion:reduce){.herofig{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -467,7 +489,7 @@ function renderPlan(){const mon=new Date(today);mon.setDate(today.getDate()-((to
  const rb=$("b-rest");const doneToday=active(tIso);rb.disabled=doneToday||restThisWeek()>=2;rb.textContent=S.days.includes(tIso)?"Vandaag al getraind":S.rest.includes(tIso)?"Rustdag genomen. Streak blijft staan.":restThisWeek()>=2?"Je hebt deze week al 2 rustdagen":"Vandaag een rustdag nemen";
  setWk();let secs=EX.length*WORK();for(let i=0;i<EX.length-1;i++)secs+=restAfter(i);$("meta").textContent=`${S.set.length} oefeningen${nRounds()>1?` × ${nRounds()} rondes`:""} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} min`;
  $("list").innerHTML=S.set.map((k,i)=>{const e=exInfo(k);return `<div class="exr"><button class="ex" data-start="${i}"><span class="pic"><svg viewBox="0 0 120 84" aria-hidden="true">${XI[k]}</svg></span><span class="t">${e.n}<small>Oefening ${i+1} · ${WORK()} s</small></span></button><button class="lvc l${e.lv}" data-lvc="${k}" aria-label="Niveau ${LVN[e.lv]}, tik om te wisselen">${LVN[e.lv]}</button></div>`}).join("");
- const lq=lvIdx(S.xp);$("rounds").innerHTML=`Rondes`+[1,2,3].map(r=>{const lk=lq<RND_LV[r-1];return `<button class="${S.rounds===r?"on":""}" data-rounds="${r}" ${lk?"disabled":""} aria-label="${r} rondes${lk?`, vanaf level ${RND_LV[r-1]+1}`:""}">${lk?ICN.LOCK()+" ":""}${r}</button>`}).join("")+(lq<RND_LV[1]?`<span style="margin-left:4px">2e ronde vanaf level ${RND_LV[1]+1}</span>`:"");}
+ const lq=lvIdx(S.xp);$("rounds").style.display=lq<RND_LV[1]?"none":"";$("rounds").innerHTML=`Rondes`+[1,2,3].map(r=>{const lk=lq<RND_LV[r-1];return `<button class="${S.rounds===r?"on":""}" data-rounds="${r}" ${lk?"disabled":""} aria-label="${r} rondes${lk?`, vanaf level ${RND_LV[r-1]+1}`:""}">${lk?ICN.LOCK()+" ":""}${r}</button>`}).join("")+(lq<RND_LV[1]?`<span style="margin-left:4px">2e ronde vanaf level ${RND_LV[1]+1}</span>`:"");}
 function renderProgress(){$("p-streak").textContent=streak();$("p-total").textContent=S.total;$("p-min").textContent=Math.round(S.minutes);
  const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));$("p-bars").innerHTML=["M","D","W","D","V","Z","Z"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d);return `<div class="${k===tIso?"t":""}"><i class="${S.days.includes(k)?"y":""}"></i>${l}</div>`}).join("");const w=S.days.filter(d=>{const x=new Date(d);return (today-x)/864e5<7}).length;$("p-week").textContent=`${w} van 7 dagen getraind.`;
  const d0=first();const day=d0?Math.floor((today-new Date(d0))/864e5)+1:0;const pct=Math.min(100,day/210*100);
@@ -513,13 +535,26 @@ $("b-rest").addEventListener("click",()=>{if(active(tIso)||restThisWeek()>=2)ret
 function nlVoices(){try{return speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));}catch(e){return[];}}
 function vScore(v){const n=v.name;let s=0;if(/premium/i.test(n))s+=6;if(/enhanced|verbeterd/i.test(n))s+=5;if(/natural|neural|online/i.test(n))s+=5;if(/google/i.test(n))s+=3;if(/nl-NL/i.test(v.lang))s+=1;if(/eloquence|compact|espeak/i.test(n))s-=4;return s;}
 function pickVoice(){const vs=nlVoices();if(!vs.length)return null;return vs.find(v=>v.name===S.voiceName)||vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0];}
+const PHR={"ex_burpees": "Burpees!", "ex_burpees_met_push_up": "Burpees met push-up!", "ex_circle_crunches": "Circle crunches!", "ex_circle_crunches_benen_hoog": "Circle crunches, benen hoog!", "ex_crunches": "Crunches!", "ex_fietscrunches": "Fietscrunches!", "ex_fietscrunches_laag": "Fietscrunches laag!", "ex_gewone_push_ups": "Gewone push-ups!", "ex_halve_squats": "Halve squats!", "ex_hoge_knieen": "Hoge knieën!", "ex_inchworms": "Inchworms!", "ex_inchworms_met_push_up": "Inchworms met push-up!", "ex_inchworms_knieen_gebogen": "Inchworms, knieën gebogen!", "ex_joggen_op_de_plek": "Joggen op de plek!", "ex_jumping_jacks": "Jumping jacks!", "ex_knie_push_ups": "Knie-push-ups!", "ex_knieplank": "Knieplank!", "ex_kruissprongen": "Kruissprongen!", "ex_kruisstappen": "Kruisstappen!", "ex_langzame_fietscrunches": "Langzame fietscrunches!", "ex_langzame_squats": "Langzame squats!", "ex_marcheren": "Marcheren!", "ex_plank": "Plank!", "ex_plank_met_beentil": "Plank met beentil!", "ex_push_ups": "Push-ups!", "ex_rustige_pasjes": "Rustige pasjes!", "ex_sit_ups": "Sit-ups!", "ex_snelle_kruissprongen": "Snelle kruissprongen!", "ex_snelle_pasjes": "Snelle pasjes!", "ex_snelle_spring_push_ups": "Snelle spring-push-ups!", "ex_spring_push_ups": "Spring-push-ups!", "ex_sprint_op_de_plek": "Sprint op de plek!", "ex_squats": "Squats!", "ex_stap_burpees": "Stap-burpees!", "ex_stap_jacks": "Stap-jacks!", "start": "Daar gaan we! Eerste oefening:", "rest_next": "Rust. Volgende:", "round2": "Goed bezig! Even drinken. Zo begint ronde twee. Eerst:", "round3": "Sterk! Even drinken. Zo begint de laatste ronde. Eerst:", "last": "Laatste oefening! Alles geven.", "half_1": "Halverwege. Hou vol!", "half_2": "Goed zo, blijf doorgaan!", "half_3": "Mooi tempo, nog even!", "half_4": "Je doet het super, ga door!", "ten": "Nog tien seconden!", "go": "Go!", "done": "Lekker bezig! Workout klaar. Tot morgen!", "done_quest": "Lekker bezig! En je dagopdracht is gehaald.", "done_badge": "Lekker bezig! Je hebt een nieuwe badge.", "levelup": "Level omhoog! Wat goed van je.", "rest_take": "Even op adem komen.", "paused": "Pauze.", "resume": "We gaan weer verder.", "hello": "Hoi! Ik ben je Fitboy coach. Klaar voor de workout?"};
+const slugk=t=>"ex_"+t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+const COACHES=[{k:"maarten",n:"Coach Maarten (natuurlijke stem)"},{k:"fenna",n:"Coach Fenna (natuurlijke stem)"}];
+const AU=new Audio();AU.preload="auto";let AQ=[],AQid=0;
+const VOICE_READY=false;
+function coachKey(){if(!VOICE_READY)return "";return S.coach===undefined?"maarten":S.coach;}
+function speakSys(t){try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="nl-NL";u.rate=0.98;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function sayK(keys,force){if(!S.voice&&!force)return;keys=keys.filter(Boolean);const c=coachKey();
+ if(!c){speakSys(keys.map(k=>PHR[k]||"").join(" "));return;}
+ const id=++AQid;AQ=keys.slice();try{speechSynthesis.cancel();}catch(e){}
+ const next=()=>{if(id!==AQid||!AQ.length)return;const k=AQ.shift();AU.onended=next;AU.onerror=()=>{speakSys(PHR[k]||"");setTimeout(next,900);};AU.src="voice/"+c+"/"+k+".mp3";const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{speakSys([k,...AQ].map(x=>PHR[x]||"").join(" "));AQ=[];});};
+ next();}
+function exKey(e){const k=slugk(e.n);return PHR[k]?k:null;}
 function renderVoices(){const sel=$("v-sel");if(!sel)return;const vs=nlVoices().sort((a,b)=>vScore(b)-vScore(a));const cur=pickVoice();
- sel.innerHTML=vs.length?vs.map(v=>`<option value="${v.name.replace(/"/g,"&quot;")}"${cur&&v.name===cur.name?" selected":""}>${v.name}${vScore(v)>=5?" ★":""}</option>`).join(""):"<option>Geen Nederlandse stem gevonden</option>";
- $("v-tip").textContent=cur&&vScore(cur)>=5?"Natuurlijke stem gekozen.":"Tip voor iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands › download Xander of Claire (Premium). Kies hem daarna hier.";}
+ const ck=coachKey();sel.innerHTML=(VOICE_READY?COACHES:[]).map(c=>`<option value="coach:${c.k}"${ck===c.k?" selected":""}>${c.n}</option>`).join("")+(vs.length?`<optgroup label="Stemmen van dit toestel">`+vs.map(v=>`<option value="${v.name.replace(/"/g,"&quot;")}"${!ck&&cur&&v.name===cur.name?" selected":""}>${v.name}</option>`).join("")+`</optgroup>`:"");
+ $("v-tip").textContent=ck?"Ingesproken door een natuurlijke stem. Werkt ook zonder internet.":"Voorleesstem van je toestel.";}
 try{speechSynthesis.onvoiceschanged=renderVoices;}catch(e){}
 function say(t){if(!S.voice)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="nl-NL";u.rate=0.98;u.pitch=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-$("v-sel").addEventListener("change",e=>{S.voiceName=e.target.value;save();renderVoices();say("Hoi! Ik ben je Fitboy coach. Klaar voor de workout?");});
-$("v-test").addEventListener("click",()=>{const was=S.voice;S.voice=true;say("Hoi! Ik ben je Fitboy coach. Nog tien seconden, hou vol!");S.voice=was;});
+$("v-sel").addEventListener("change",e=>{const v=e.target.value;if(v.startsWith("coach:"))S.coach=v.slice(6);else{S.coach="";S.voiceName=v;}save();renderVoices();sayK(["hello"],true);});
+$("v-test").addEventListener("click",()=>{sayK(["hello"],true);});
 let ac=null;function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(d||.12));}catch(e){}}
 // speler
 const W={i:0,phase:"work",rem:10,play:true,start:0,elapsed:0,speed:1};let raf=0,last=0;
@@ -533,13 +568,14 @@ function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slo
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set(EX.map(e=>e.k))]).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
  else $("msg").textContent="Het 3D-figuur kon niet laden.";}
 function enter(ph){W.phase=ph;W.rem=ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
- if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";say(e.n);}
- else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";say(nr?`Rust. Zo begint ronde ${nx.round}. Eerst: ${nx.n}`:"Rust. Volgende: "+nx.n);}
+ if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;}
+ else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";sayK(nr?[nx.round>=3?"round3":"round2",exKey(nx)]:["rest_next",exKey(nx)]);}
  $("rg").setAttribute("stroke",ph==="work"?"url(#gw)":"url(#gr)");{const n=S.set.length,b0=Math.floor(W.i/n)*n;$("dots").innerHTML=EX.slice(b0,b0+n).map((x,jj)=>{const j=b0+jj;return `<i class="${j<W.i||(j===W.i&&ph==="rest")?"d":j===W.i?"c":""}"></i>`}).join("");}$("rg-track").setAttribute("stroke",ph==="work"?"#1E3A8A":"#4a3505");apply3D();}
 function apply3D(){if(!window.FB3D||!FB3D.ready||!FB3D.has((W.phase==="work"?EX[W.i]:EX[W.i+1]).k))return;const ex=W.phase==="work"?EX[W.i]:EX[W.i+1];FB3D.show(ex,W.phase==="rest",W.speed);FB3D.outfit(S.outfit);}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
   if(after!==before&&after<=3&&after>0)beep(after===1?880:660);
+  if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayK(["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayK(["ten"]);}}
   if(W.rem<=0){if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}enter("rest");}else{W.i++;enter("work");}}}
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
@@ -553,13 +589,13 @@ function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();i
  $("d-xpl").innerHTML=lines.filter(l=>l[1]>0).map(l=>`<div><span>${l[0]}</span><b>+${l[1]}</b></div>`).join("");
  const unl=OUT.filter(o=>OUTLV[o.k]>lv0&&OUTLV[o.k]<=lv1);
  $("d-lv").innerHTML=lv1>lv0?`<div class="lvup">${lvArt(lv1,{size:64})}<div>Level ${lv1+1}: ${LV[lv1][1]}!${unl.length?`<br><span style="font-weight:400">Nieuwe outfit vrijgespeeld: ${unl.map(o=>o.n).join(", ")}</span>`:""}</div></div>`:"";
- {let n=0;const el=$("d-xp");el.textContent="+0 XP";const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);n=Math.round(gain*(1-Math.pow(1-p,3)));el.textContent=`+${n} XP`;if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);}
- $("d-fig").innerHTML=lvArt(lv1);
+ {let n=0;const el=$("d-xp");el.textContent="+0 XP";$("d-xpl").classList.remove("open");el.onclick=()=>$("d-xpl").classList.toggle("open");const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);n=Math.round(gain*(1-Math.pow(1-p,3)));el.innerHTML=`+${n} XP<small>Tik voor details</small>`;if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);}
+ $("d-fig").innerHTML="";
  confetti();
  $("d-rpe").innerHTML=`<p>Hoe zwaar was het?</p><div class="g"><button data-rpe="1">${ART.art("gauge",{v:1,size:44})}<br>Te licht<small>Maak het zwaarder</small></button><button data-rpe="2">${ART.art("gauge",{v:2,size:44})}<br>Precies goed</button><button data-rpe="3">${ART.art("gauge",{v:3,size:44})}<br>Pittig<small>Goed zo, zo houden</small></button><button data-rpe="4">${ART.art("gauge",{v:4,size:44})}<br>Te zwaar<small>Maak het lichter</small></button></div>`;
  const st=streak();$("d-streak").textContent=st;$("d-line").textContent=`Je streak staat op ${st} ${st===1?"dag":"dagen"}. Tot morgen!`;$("d-ex").textContent=EX.length;$("d-min").textContent=Math.max(1,Math.round(W.elapsed/60));$("d-tot").textContent=S.total;
  $("d-new").innerHTML=nb.map(b=>{const[k,o]=bart(b.k);return `<div class="newbdg">${ART.art(k,Object.assign({size:34},o))} Nieuwe badge: ${b.n}</div>`}).join("<br>");
- show("s-done");say(lv1>lv0?`Level omhoog! Je bent nu ${LV[lv1][1]}.`:nb.length?"Lekker bezig! Nieuwe badge: "+nb[0].n:qok?"Lekker bezig! Dagopdracht gehaald.":"Lekker bezig! Workout klaar.");beep(990,.25);}
+ show("s-done");sayK([lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":"done"]);beep(990,.25);}
 function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";const by=(a,b)=>a-b;
  if(v===1){const up=S.set.filter((k,i,a)=>a.indexOf(k)===i&&exInfo(k).lv<2).sort((a,b)=>exInfo(a).lv-exInfo(b).lv).slice(0,2);
   if(up.length){up.forEach(k=>S.lvlx[k]=exInfo(k).lv+1);msg="Volgende keer zwaarder: "+up.map(k=>exInfo(k).n).join(" en ")+".";}
@@ -571,9 +607,9 @@ function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";const by=
  else msg=v===3?"Pittig is precies goed: zo word je sterker. We houden het zo.":"Mooi. We houden het zo.";
  save();setWk();$("d-rpe").innerHTML=`<div class="res">${msg}<br><span style="color:var(--nmuted);font-size:13px">Je kunt het niveau per oefening ook zelf wisselen bij Plan.</span></div>`;}
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("conf"),r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext("2d");
- const cols=["#C6F432","#4C8BFF","#FFB020","#FF6B81","#FFFFFF"];const P=Array.from({length:90},()=>({x:r.width/2,y:r.height*0.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+ const cols=["#C6F432","#4C8BFF","#FFB020","#FF6B81","#FFFFFF"];const P=Array.from({length:50},()=>({x:r.width/2,y:r.height*0.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();const f=t=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}if(t-t0<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);};requestAnimationFrame(f);}
-$("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);});
+$("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;sayK([W.play?"resume":"paused"]);$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);});
 $("b-next").addEventListener("click",()=>{if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
 $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else if(W.i>0){W.i--;enter("work");}else enter("work");});
 $("b-close").addEventListener("click",()=>{wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
