@@ -572,7 +572,7 @@ const PHR={"ex_burpees": "Burpees!", "ex_burpees_met_push_up": "Burpees met push
 const slugk=t=>"ex_"+t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
 const COACHES=[{k:"maarten",n:"Coach Maarten (natuurlijke stem)"},{k:"fenna",n:"Coach Fenna (natuurlijke stem)"}];
 const AU=new Audio();AU.preload="auto";let AQ=[],AQid=0;
-const VOICE_READY=false;
+const VOICE_READY=true;
 function coachKey(){if(!VOICE_READY)return "";return S.coach===undefined?"maarten":S.coach;}
 function speakSys(t){try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="nl-NL";u.rate=0.98;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function sayK(keys,force){if(!S.voice&&!force)return;keys=keys.filter(Boolean);const c=coachKey();
