@@ -716,7 +716,7 @@ async function init(canvas,progress,keys){THREE=await import("three");({FBXLoade
    const nm=(m.name||"")+(m.map&&m.map.name||"");if(m.map&&!/1002|hair/i.test(nm))bodyMats.push(m);if(m.shininess!==undefined)m.shininess=12;});}});
  scene.add(model);mixer=new THREE.AnimationMixer(model);
  {const mat=new THREE.MeshStandardMaterial({color:0x2A2F3A,roughness:.45,metalness:.35}),grip=new THREE.MeshStandardMaterial({color:0xC6F432,roughness:.6});
- const mk=()=>{const g=new THREE.Group();const h=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,15,12),grip);h.rotation.z=Math.PI/2;g.add(h);for(const x of[-6.5,6.5]){const p=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,3.2,18),mat);p.rotation.z=Math.PI/2;p.position.x=x;g.add(p);}g.traverse(o=>{if(o.isMesh)o.castShadow=true;});g.visible=false;return g;};
+ const mk=()=>{const g=new THREE.Group();const h=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,19,12),grip);h.rotation.z=Math.PI/2;g.add(h);for(const x of[-8,8]){const p=new THREE.Mesh(new THREE.CylinderGeometry(6,6,4.2,20),mat);p.rotation.z=Math.PI/2;p.position.x=x;g.add(p);}g.traverse(o=>{if(o.isMesh)o.castShadow=true;});g.visible=false;return g;};
  for(const side of["Left","Right"]){const hb=model.getObjectByName("mixamorig"+side+"Hand"),mid=model.getObjectByName("mixamorig"+side+"HandMiddle1");if(!hb)continue;const g=mk();const off=mid?mid.position.clone().multiplyScalar(.55):new THREE.Vector3(0,5,0);g.position.copy(off);g.position.z+=1.5;hb.add(g);DB.push(g);}}
  hips=model.getObjectByName("mixamorigHips");hip0=hips?hips.position.clone():null;handL=model.getObjectByName("mixamorigLeftHand");head=model.getObjectByName("mixamorigHead");
  LD=loader;await loadClips(keys,tick);
