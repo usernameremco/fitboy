@@ -448,7 +448,8 @@ const VAR={};
 const LVN=["Licht","Normaal","Zwaar"],RND_LV=[0,2,4];
 function exInfo(k){return Object.assign({},EXD[k],{k,base:k,lv:1});}
 const OLD_DEF=["jumping_jacks_2","air_squat","push_up","situps","burpee"];
-const DEF=["jumping_jacks_2","air_squat","bicycle_crunch","push_up","plank","lunge","pike_walk","air_squat","push_up","circle_crunch"];
+const DEF=["jumping_jacks_2","air_squat","push_up","glute_bridge","mountain_climber","lunge","superman","pike_walk","side_plank","burpee"];
+const PREV_DEFS=[OLD_DEF.join(),"jumping_jacks_2,air_squat,bicycle_crunch,push_up,plank,lunge,pike_walk,air_squat,push_up,circle_crunch"];
 const WKS={full:{list:DEF,desc:"Tien oefeningen voor je hele lichaam. 30 seconden werken, 10 seconden rust."}};
 const LV=[[0,"Starter"],[300,"Beweger"],[800,"Doorzetter"],[1500,"Sporter"],[2500,"Atleet"],[4000,"Kampioen"],[6000,"Legende"]];
 const lvIdx=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i;};
@@ -465,7 +466,7 @@ const OUT=[{k:"blauw",n:"Blauw",c:"#2F6BF0"},{k:"groen",n:"Groen",c:"#1D9E75"},{
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem("fitboy")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("fitboy",JSON.stringify(v))}catch(e){}}};
 const DEMO=/[?&]demo/.test(location.search);
-function migrateDef(){if(Array.isArray(S.set)&&S.set.join()===OLD_DEF.join()&&(!S.workT||S.workT===40)&&(!S.restT||S.restT===20)){S.set=DEF.slice();S.workT=30;S.restT=10;}}
+function migrateDef(){if(Array.isArray(S.set)&&PREV_DEFS.includes(S.set.join())){S.set=DEF.slice();S.workT=30;S.restT=10;}}
 let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:true,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
 migrateDef();if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=30;if(![10,15,20,30].includes(S.restT))S.restT=10;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
 S.rest=S.rest||[];S.done=S.done||{};S.badges=S.badges||[];S.wk="full";
