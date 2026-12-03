@@ -1,0 +1,1142 @@
+[
+{
+"k": "first_bicepscurl",
+"t": "Daar gaan we! We beginnen met bicepscurl."
+},
+{
+"k": "next_bicepscurl",
+"t": "Rust. Hierna: bicepscurl."
+},
+{
+"k": "last_bicepscurl",
+"t": "Laatste oefening: bicepscurl. Alles geven!"
+},
+{
+"k": "round_bicepscurl",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met bicepscurl."
+},
+{
+"k": "first_bicepscurl_langzaam",
+"t": "Daar gaan we! We beginnen met bicepscurl, langzaam."
+},
+{
+"k": "next_bicepscurl_langzaam",
+"t": "Rust. Hierna: bicepscurl, langzaam."
+},
+{
+"k": "last_bicepscurl_langzaam",
+"t": "Laatste oefening: bicepscurl, langzaam. Alles geven!"
+},
+{
+"k": "round_bicepscurl_langzaam",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met bicepscurl, langzaam."
+},
+{
+"k": "first_bicepscurl_licht",
+"t": "Daar gaan we! We beginnen met bicepscurl, licht."
+},
+{
+"k": "next_bicepscurl_licht",
+"t": "Rust. Hierna: bicepscurl, licht."
+},
+{
+"k": "last_bicepscurl_licht",
+"t": "Laatste oefening: bicepscurl, licht. Alles geven!"
+},
+{
+"k": "round_bicepscurl_licht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met bicepscurl, licht."
+},
+{
+"k": "first_burpees",
+"t": "Daar gaan we! We beginnen met burpees."
+},
+{
+"k": "next_burpees",
+"t": "Rust. Hierna: burpees."
+},
+{
+"k": "last_burpees",
+"t": "Laatste oefening: burpees. Alles geven!"
+},
+{
+"k": "round_burpees",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met burpees."
+},
+{
+"k": "first_burpees_met_push_up",
+"t": "Daar gaan we! We beginnen met burpees met push-up."
+},
+{
+"k": "next_burpees_met_push_up",
+"t": "Rust. Hierna: burpees met push-up."
+},
+{
+"k": "last_burpees_met_push_up",
+"t": "Laatste oefening: burpees met push-up. Alles geven!"
+},
+{
+"k": "round_burpees_met_push_up",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met burpees met push-up."
+},
+{
+"k": "first_circle_crunches",
+"t": "Daar gaan we! We beginnen met circle crunches."
+},
+{
+"k": "next_circle_crunches",
+"t": "Rust. Hierna: circle crunches."
+},
+{
+"k": "last_circle_crunches",
+"t": "Laatste oefening: circle crunches. Alles geven!"
+},
+{
+"k": "round_circle_crunches",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met circle crunches."
+},
+{
+"k": "first_circle_crunches_benen_hoog",
+"t": "Daar gaan we! We beginnen met circle crunches, benen hoog."
+},
+{
+"k": "next_circle_crunches_benen_hoog",
+"t": "Rust. Hierna: circle crunches, benen hoog."
+},
+{
+"k": "last_circle_crunches_benen_hoog",
+"t": "Laatste oefening: circle crunches, benen hoog. Alles geven!"
+},
+{
+"k": "round_circle_crunches_benen_hoog",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met circle crunches, benen hoog."
+},
+{
+"k": "first_crunches",
+"t": "Daar gaan we! We beginnen met crunches."
+},
+{
+"k": "next_crunches",
+"t": "Rust. Hierna: crunches."
+},
+{
+"k": "last_crunches",
+"t": "Laatste oefening: crunches. Alles geven!"
+},
+{
+"k": "round_crunches",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met crunches."
+},
+{
+"k": "first_curl_met_draai",
+"t": "Daar gaan we! We beginnen met curl met draai."
+},
+{
+"k": "next_curl_met_draai",
+"t": "Rust. Hierna: curl met draai."
+},
+{
+"k": "last_curl_met_draai",
+"t": "Laatste oefening: curl met draai. Alles geven!"
+},
+{
+"k": "round_curl_met_draai",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met curl met draai."
+},
+{
+"k": "first_curl_met_draai_langzaam",
+"t": "Daar gaan we! We beginnen met curl met draai, langzaam."
+},
+{
+"k": "next_curl_met_draai_langzaam",
+"t": "Rust. Hierna: curl met draai, langzaam."
+},
+{
+"k": "last_curl_met_draai_langzaam",
+"t": "Laatste oefening: curl met draai, langzaam. Alles geven!"
+},
+{
+"k": "round_curl_met_draai_langzaam",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met curl met draai, langzaam."
+},
+{
+"k": "first_curl_met_draai_licht",
+"t": "Daar gaan we! We beginnen met curl met draai, licht."
+},
+{
+"k": "next_curl_met_draai_licht",
+"t": "Rust. Hierna: curl met draai, licht."
+},
+{
+"k": "last_curl_met_draai_licht",
+"t": "Laatste oefening: curl met draai, licht. Alles geven!"
+},
+{
+"k": "round_curl_met_draai_licht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met curl met draai, licht."
+},
+{
+"k": "first_fietscrunches",
+"t": "Daar gaan we! We beginnen met fietscrunches."
+},
+{
+"k": "next_fietscrunches",
+"t": "Rust. Hierna: fietscrunches."
+},
+{
+"k": "last_fietscrunches",
+"t": "Laatste oefening: fietscrunches. Alles geven!"
+},
+{
+"k": "round_fietscrunches",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met fietscrunches."
+},
+{
+"k": "first_fietscrunches_laag",
+"t": "Daar gaan we! We beginnen met fietscrunches laag."
+},
+{
+"k": "next_fietscrunches_laag",
+"t": "Rust. Hierna: fietscrunches laag."
+},
+{
+"k": "last_fietscrunches_laag",
+"t": "Laatste oefening: fietscrunches laag. Alles geven!"
+},
+{
+"k": "round_fietscrunches_laag",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met fietscrunches laag."
+},
+{
+"k": "first_gewone_push_ups",
+"t": "Daar gaan we! We beginnen met gewone push-ups."
+},
+{
+"k": "next_gewone_push_ups",
+"t": "Rust. Hierna: gewone push-ups."
+},
+{
+"k": "last_gewone_push_ups",
+"t": "Laatste oefening: gewone push-ups. Alles geven!"
+},
+{
+"k": "round_gewone_push_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met gewone push-ups."
+},
+{
+"k": "first_halve_squats",
+"t": "Daar gaan we! We beginnen met halve squats."
+},
+{
+"k": "next_halve_squats",
+"t": "Rust. Hierna: halve squats."
+},
+{
+"k": "last_halve_squats",
+"t": "Laatste oefening: halve squats. Alles geven!"
+},
+{
+"k": "round_halve_squats",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met halve squats."
+},
+{
+"k": "first_heup_en_zij_rekken",
+"t": "We beginnen rustig, met heup en zij rekken."
+},
+{
+"k": "next_heup_en_zij_rekken",
+"t": "Rust even uit. Hierna: heup en zij rekken."
+},
+{
+"k": "last_heup_en_zij_rekken",
+"t": "Laatste oefening: heup en zij rekken. Lekker rustig uitrekken."
+},
+{
+"k": "round_heup_en_zij_rekken",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met heup en zij rekken."
+},
+{
+"k": "first_heupbuigers_rekken",
+"t": "We beginnen rustig, met heupbuigers rekken."
+},
+{
+"k": "next_heupbuigers_rekken",
+"t": "Rust even uit. Hierna: heupbuigers rekken."
+},
+{
+"k": "last_heupbuigers_rekken",
+"t": "Laatste oefening: heupbuigers rekken. Lekker rustig uitrekken."
+},
+{
+"k": "round_heupbuigers_rekken",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met heupbuigers rekken."
+},
+{
+"k": "first_hoge_knieen",
+"t": "Daar gaan we! We beginnen met hoge knieën."
+},
+{
+"k": "next_hoge_knieen",
+"t": "Rust. Hierna: hoge knieën."
+},
+{
+"k": "last_hoge_knieen",
+"t": "Laatste oefening: hoge knieën. Alles geven!"
+},
+{
+"k": "round_hoge_knieen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met hoge knieën."
+},
+{
+"k": "first_inchworms",
+"t": "Daar gaan we! We beginnen met inchworms."
+},
+{
+"k": "next_inchworms",
+"t": "Rust. Hierna: inchworms."
+},
+{
+"k": "last_inchworms",
+"t": "Laatste oefening: inchworms. Alles geven!"
+},
+{
+"k": "round_inchworms",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met inchworms."
+},
+{
+"k": "first_inchworms_met_push_up",
+"t": "Daar gaan we! We beginnen met inchworms met push-up."
+},
+{
+"k": "next_inchworms_met_push_up",
+"t": "Rust. Hierna: inchworms met push-up."
+},
+{
+"k": "last_inchworms_met_push_up",
+"t": "Laatste oefening: inchworms met push-up. Alles geven!"
+},
+{
+"k": "round_inchworms_met_push_up",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met inchworms met push-up."
+},
+{
+"k": "first_inchworms_knieen_gebogen",
+"t": "Daar gaan we! We beginnen met inchworms, knieën gebogen."
+},
+{
+"k": "next_inchworms_knieen_gebogen",
+"t": "Rust. Hierna: inchworms, knieën gebogen."
+},
+{
+"k": "last_inchworms_knieen_gebogen",
+"t": "Laatste oefening: inchworms, knieën gebogen. Alles geven!"
+},
+{
+"k": "round_inchworms_knieen_gebogen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met inchworms, knieën gebogen."
+},
+{
+"k": "first_joggen_op_de_plek",
+"t": "Daar gaan we! We beginnen met joggen op de plek."
+},
+{
+"k": "next_joggen_op_de_plek",
+"t": "Rust. Hierna: joggen op de plek."
+},
+{
+"k": "last_joggen_op_de_plek",
+"t": "Laatste oefening: joggen op de plek. Alles geven!"
+},
+{
+"k": "round_joggen_op_de_plek",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met joggen op de plek."
+},
+{
+"k": "first_jumping_jacks",
+"t": "Daar gaan we! We beginnen met jumping jacks."
+},
+{
+"k": "next_jumping_jacks",
+"t": "Rust. Hierna: jumping jacks."
+},
+{
+"k": "last_jumping_jacks",
+"t": "Laatste oefening: jumping jacks. Alles geven!"
+},
+{
+"k": "round_jumping_jacks",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met jumping jacks."
+},
+{
+"k": "first_knie_push_ups",
+"t": "Daar gaan we! We beginnen met knie-push-ups."
+},
+{
+"k": "next_knie_push_ups",
+"t": "Rust. Hierna: knie-push-ups."
+},
+{
+"k": "last_knie_push_ups",
+"t": "Laatste oefening: knie-push-ups. Alles geven!"
+},
+{
+"k": "round_knie_push_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met knie-push-ups."
+},
+{
+"k": "first_knieplank",
+"t": "Daar gaan we! We beginnen met knieplank."
+},
+{
+"k": "next_knieplank",
+"t": "Rust. Hierna: knieplank."
+},
+{
+"k": "last_knieplank",
+"t": "Laatste oefening: knieplank. Alles geven!"
+},
+{
+"k": "round_knieplank",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met knieplank."
+},
+{
+"k": "first_kruissprongen",
+"t": "Daar gaan we! We beginnen met kruissprongen."
+},
+{
+"k": "next_kruissprongen",
+"t": "Rust. Hierna: kruissprongen."
+},
+{
+"k": "last_kruissprongen",
+"t": "Laatste oefening: kruissprongen. Alles geven!"
+},
+{
+"k": "round_kruissprongen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met kruissprongen."
+},
+{
+"k": "first_kruisstappen",
+"t": "Daar gaan we! We beginnen met kruisstappen."
+},
+{
+"k": "next_kruisstappen",
+"t": "Rust. Hierna: kruisstappen."
+},
+{
+"k": "last_kruisstappen",
+"t": "Laatste oefening: kruisstappen. Alles geven!"
+},
+{
+"k": "round_kruisstappen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met kruisstappen."
+},
+{
+"k": "first_kuitheffen",
+"t": "Daar gaan we! We beginnen met kuitheffen."
+},
+{
+"k": "next_kuitheffen",
+"t": "Rust. Hierna: kuitheffen."
+},
+{
+"k": "last_kuitheffen",
+"t": "Laatste oefening: kuitheffen. Alles geven!"
+},
+{
+"k": "round_kuitheffen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met kuitheffen."
+},
+{
+"k": "first_kuitheffen_op_een_been",
+"t": "Daar gaan we! We beginnen met kuitheffen op één been."
+},
+{
+"k": "next_kuitheffen_op_een_been",
+"t": "Rust. Hierna: kuitheffen op één been."
+},
+{
+"k": "last_kuitheffen_op_een_been",
+"t": "Laatste oefening: kuitheffen op één been. Alles geven!"
+},
+{
+"k": "round_kuitheffen_op_een_been",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met kuitheffen op één been."
+},
+{
+"k": "first_kuitheffen_zonder_gewicht",
+"t": "Daar gaan we! We beginnen met kuitheffen zonder gewicht."
+},
+{
+"k": "next_kuitheffen_zonder_gewicht",
+"t": "Rust. Hierna: kuitheffen zonder gewicht."
+},
+{
+"k": "last_kuitheffen_zonder_gewicht",
+"t": "Laatste oefening: kuitheffen zonder gewicht. Alles geven!"
+},
+{
+"k": "round_kuitheffen_zonder_gewicht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met kuitheffen zonder gewicht."
+},
+{
+"k": "first_langzame_fietscrunches",
+"t": "Daar gaan we! We beginnen met langzame fietscrunches."
+},
+{
+"k": "next_langzame_fietscrunches",
+"t": "Rust. Hierna: langzame fietscrunches."
+},
+{
+"k": "last_langzame_fietscrunches",
+"t": "Laatste oefening: langzame fietscrunches. Alles geven!"
+},
+{
+"k": "round_langzame_fietscrunches",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met langzame fietscrunches."
+},
+{
+"k": "first_langzame_squats",
+"t": "Daar gaan we! We beginnen met langzame squats."
+},
+{
+"k": "next_langzame_squats",
+"t": "Rust. Hierna: langzame squats."
+},
+{
+"k": "last_langzame_squats",
+"t": "Laatste oefening: langzame squats. Alles geven!"
+},
+{
+"k": "round_langzame_squats",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met langzame squats."
+},
+{
+"k": "first_lunges_met_dumbbells",
+"t": "Daar gaan we! We beginnen met lunges met dumbbells."
+},
+{
+"k": "next_lunges_met_dumbbells",
+"t": "Rust. Hierna: lunges met dumbbells."
+},
+{
+"k": "last_lunges_met_dumbbells",
+"t": "Laatste oefening: lunges met dumbbells. Alles geven!"
+},
+{
+"k": "round_lunges_met_dumbbells",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met lunges met dumbbells."
+},
+{
+"k": "first_lunges_zonder_gewicht",
+"t": "Daar gaan we! We beginnen met lunges zonder gewicht."
+},
+{
+"k": "next_lunges_zonder_gewicht",
+"t": "Rust. Hierna: lunges zonder gewicht."
+},
+{
+"k": "last_lunges_zonder_gewicht",
+"t": "Laatste oefening: lunges zonder gewicht. Alles geven!"
+},
+{
+"k": "round_lunges_zonder_gewicht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met lunges zonder gewicht."
+},
+{
+"k": "first_lunges_langzaam_omlaag",
+"t": "Daar gaan we! We beginnen met lunges, langzaam omlaag."
+},
+{
+"k": "next_lunges_langzaam_omlaag",
+"t": "Rust. Hierna: lunges, langzaam omlaag."
+},
+{
+"k": "last_lunges_langzaam_omlaag",
+"t": "Laatste oefening: lunges, langzaam omlaag. Alles geven!"
+},
+{
+"k": "round_lunges_langzaam_omlaag",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met lunges, langzaam omlaag."
+},
+{
+"k": "first_marcheren",
+"t": "Daar gaan we! We beginnen met marcheren."
+},
+{
+"k": "next_marcheren",
+"t": "Rust. Hierna: marcheren."
+},
+{
+"k": "last_marcheren",
+"t": "Laatste oefening: marcheren. Alles geven!"
+},
+{
+"k": "round_marcheren",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met marcheren."
+},
+{
+"k": "first_opstappen_op_je_tenen",
+"t": "Daar gaan we! We beginnen met opstappen op je tenen."
+},
+{
+"k": "next_opstappen_op_je_tenen",
+"t": "Rust. Hierna: opstappen op je tenen."
+},
+{
+"k": "last_opstappen_op_je_tenen",
+"t": "Laatste oefening: opstappen op je tenen. Alles geven!"
+},
+{
+"k": "round_opstappen_op_je_tenen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met opstappen op je tenen."
+},
+{
+"k": "first_plank",
+"t": "Daar gaan we! We beginnen met plank."
+},
+{
+"k": "next_plank",
+"t": "Rust. Hierna: plank."
+},
+{
+"k": "last_plank",
+"t": "Laatste oefening: plank. Alles geven!"
+},
+{
+"k": "round_plank",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met plank."
+},
+{
+"k": "first_plank_met_beentil",
+"t": "Daar gaan we! We beginnen met plank met beentil."
+},
+{
+"k": "next_plank_met_beentil",
+"t": "Rust. Hierna: plank met beentil."
+},
+{
+"k": "last_plank_met_beentil",
+"t": "Laatste oefening: plank met beentil. Alles geven!"
+},
+{
+"k": "round_plank_met_beentil",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met plank met beentil."
+},
+{
+"k": "first_push_ups",
+"t": "Daar gaan we! We beginnen met Push-ups."
+},
+{
+"k": "next_push_ups",
+"t": "Rust. Hierna: push-ups."
+},
+{
+"k": "last_push_ups",
+"t": "Laatste oefening: push-ups. Alles geven!"
+},
+{
+"k": "round_push_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met push-ups."
+},
+{
+"k": "first_rustige_pasjes",
+"t": "Daar gaan we! We beginnen met rustige pasjes."
+},
+{
+"k": "next_rustige_pasjes",
+"t": "Rust. Hierna: rustige pasjes."
+},
+{
+"k": "last_rustige_pasjes",
+"t": "Laatste oefening: rustige pasjes. Alles geven!"
+},
+{
+"k": "round_rustige_pasjes",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met rustige pasjes."
+},
+{
+"k": "first_schouders_rekken",
+"t": "We beginnen rustig, met schouders rekken."
+},
+{
+"k": "next_schouders_rekken",
+"t": "Rust even uit. Hierna: schouders rekken."
+},
+{
+"k": "last_schouders_rekken",
+"t": "Laatste oefening: schouders rekken. Lekker rustig uitrekken."
+},
+{
+"k": "round_schouders_rekken",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met schouders rekken."
+},
+{
+"k": "first_sit_ups",
+"t": "Daar gaan we! We beginnen met sit-ups."
+},
+{
+"k": "next_sit_ups",
+"t": "Rust. Hierna: sit-ups."
+},
+{
+"k": "last_sit_ups",
+"t": "Laatste oefening: sit-ups. Alles geven!"
+},
+{
+"k": "round_sit_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met sit-ups."
+},
+{
+"k": "first_snelle_kruissprongen",
+"t": "Daar gaan we! We beginnen met snelle kruissprongen."
+},
+{
+"k": "next_snelle_kruissprongen",
+"t": "Rust. Hierna: snelle kruissprongen."
+},
+{
+"k": "last_snelle_kruissprongen",
+"t": "Laatste oefening: snelle kruissprongen. Alles geven!"
+},
+{
+"k": "round_snelle_kruissprongen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met snelle kruissprongen."
+},
+{
+"k": "first_snelle_pasjes",
+"t": "Daar gaan we! We beginnen met snelle pasjes."
+},
+{
+"k": "next_snelle_pasjes",
+"t": "Rust. Hierna: snelle pasjes."
+},
+{
+"k": "last_snelle_pasjes",
+"t": "Laatste oefening: snelle pasjes. Alles geven!"
+},
+{
+"k": "round_snelle_pasjes",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met snelle pasjes."
+},
+{
+"k": "first_snelle_spring_push_ups",
+"t": "Daar gaan we! We beginnen met snelle spring-push-ups."
+},
+{
+"k": "next_snelle_spring_push_ups",
+"t": "Rust. Hierna: snelle spring-push-ups."
+},
+{
+"k": "last_snelle_spring_push_ups",
+"t": "Laatste oefening: snelle spring-push-ups. Alles geven!"
+},
+{
+"k": "round_snelle_spring_push_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met snelle spring-push-ups."
+},
+{
+"k": "first_spring_push_ups",
+"t": "Daar gaan we! We beginnen met spring-push-ups."
+},
+{
+"k": "next_spring_push_ups",
+"t": "Rust. Hierna: spring-push-ups."
+},
+{
+"k": "last_spring_push_ups",
+"t": "Laatste oefening: spring-push-ups. Alles geven!"
+},
+{
+"k": "round_spring_push_ups",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met spring-push-ups."
+},
+{
+"k": "first_sprint_op_de_plek",
+"t": "Daar gaan we! We beginnen met sprint op de plek."
+},
+{
+"k": "next_sprint_op_de_plek",
+"t": "Rust. Hierna: sprint op de plek."
+},
+{
+"k": "last_sprint_op_de_plek",
+"t": "Laatste oefening: sprint op de plek. Alles geven!"
+},
+{
+"k": "round_sprint_op_de_plek",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met sprint op de plek."
+},
+{
+"k": "first_sprong_met_knieen_hoog",
+"t": "Daar gaan we! We beginnen met sprong met knieën hoog."
+},
+{
+"k": "next_sprong_met_knieen_hoog",
+"t": "Rust. Hierna: sprong met knieën hoog."
+},
+{
+"k": "last_sprong_met_knieen_hoog",
+"t": "Laatste oefening: sprong met knieën hoog. Alles geven!"
+},
+{
+"k": "round_sprong_met_knieen_hoog",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met sprong met knieën hoog."
+},
+{
+"k": "first_sprong_uit_stand",
+"t": "Daar gaan we! We beginnen met sprong uit stand."
+},
+{
+"k": "next_sprong_uit_stand",
+"t": "Rust. Hierna: sprong uit stand."
+},
+{
+"k": "last_sprong_uit_stand",
+"t": "Laatste oefening: sprong uit stand. Alles geven!"
+},
+{
+"k": "round_sprong_uit_stand",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met sprong uit stand."
+},
+{
+"k": "first_squats",
+"t": "Daar gaan we! We beginnen met squats."
+},
+{
+"k": "next_squats",
+"t": "Rust. Hierna: squats."
+},
+{
+"k": "last_squats",
+"t": "Laatste oefening: squats. Alles geven!"
+},
+{
+"k": "round_squats",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met squats."
+},
+{
+"k": "first_squats_met_dumbbells",
+"t": "Daar gaan we! We beginnen met squats met dumbbells."
+},
+{
+"k": "next_squats_met_dumbbells",
+"t": "Rust. Hierna: squats met dumbbells."
+},
+{
+"k": "last_squats_met_dumbbells",
+"t": "Laatste oefening: squats met dumbbells. Alles geven!"
+},
+{
+"k": "round_squats_met_dumbbells",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met squats met dumbbells."
+},
+{
+"k": "first_squats_met_pauze",
+"t": "Daar gaan we! We beginnen met squats met pauze."
+},
+{
+"k": "next_squats_met_pauze",
+"t": "Rust. Hierna: squats met pauze."
+},
+{
+"k": "last_squats_met_pauze",
+"t": "Laatste oefening: squats met pauze. Alles geven!"
+},
+{
+"k": "round_squats_met_pauze",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met squats met pauze."
+},
+{
+"k": "first_squats_zonder_gewicht",
+"t": "Daar gaan we! We beginnen met squats zonder gewicht."
+},
+{
+"k": "next_squats_zonder_gewicht",
+"t": "Rust. Hierna: squats zonder gewicht."
+},
+{
+"k": "last_squats_zonder_gewicht",
+"t": "Laatste oefening: squats zonder gewicht. Alles geven!"
+},
+{
+"k": "round_squats_zonder_gewicht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met squats zonder gewicht."
+},
+{
+"k": "first_stap_burpees",
+"t": "Daar gaan we! We beginnen met stap-burpees."
+},
+{
+"k": "next_stap_burpees",
+"t": "Rust. Hierna: stap-burpees."
+},
+{
+"k": "last_stap_burpees",
+"t": "Laatste oefening: stap-burpees. Alles geven!"
+},
+{
+"k": "round_stap_burpees",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met stap-burpees."
+},
+{
+"k": "first_stap_jacks",
+"t": "Daar gaan we! We beginnen met stap-jacks."
+},
+{
+"k": "next_stap_jacks",
+"t": "Rust. Hierna: stap-jacks."
+},
+{
+"k": "last_stap_jacks",
+"t": "Laatste oefening: stap-jacks. Alles geven!"
+},
+{
+"k": "round_stap_jacks",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met stap-jacks."
+},
+{
+"k": "first_upright_row",
+"t": "Daar gaan we! We beginnen met upright row."
+},
+{
+"k": "next_upright_row",
+"t": "Rust. Hierna: upright row."
+},
+{
+"k": "last_upright_row",
+"t": "Laatste oefening: upright row. Alles geven!"
+},
+{
+"k": "round_upright_row",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met upright row."
+},
+{
+"k": "first_upright_row_langzaam",
+"t": "Daar gaan we! We beginnen met upright row, langzaam."
+},
+{
+"k": "next_upright_row_langzaam",
+"t": "Rust. Hierna: upright row, langzaam."
+},
+{
+"k": "last_upright_row_langzaam",
+"t": "Laatste oefening: upright row, langzaam. Alles geven!"
+},
+{
+"k": "round_upright_row_langzaam",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met upright row, langzaam."
+},
+{
+"k": "first_upright_row_licht",
+"t": "Daar gaan we! We beginnen met upright row, licht."
+},
+{
+"k": "next_upright_row_licht",
+"t": "Rust. Hierna: upright row, licht."
+},
+{
+"k": "last_upright_row_licht",
+"t": "Laatste oefening: upright row, licht. Alles geven!"
+},
+{
+"k": "round_upright_row_licht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met upright row, licht."
+},
+{
+"k": "first_voorover_rekken",
+"t": "We beginnen rustig, met voorover rekken."
+},
+{
+"k": "next_voorover_rekken",
+"t": "Rust even uit. Hierna: voorover rekken."
+},
+{
+"k": "last_voorover_rekken",
+"t": "Laatste oefening: voorover rekken. Lekker rustig uitrekken."
+},
+{
+"k": "round_voorover_rekken",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met voorover rekken."
+},
+{
+"k": "first_zijwaarts_heffen",
+"t": "Daar gaan we! We beginnen met zijwaarts heffen."
+},
+{
+"k": "next_zijwaarts_heffen",
+"t": "Rust. Hierna: zijwaarts heffen."
+},
+{
+"k": "last_zijwaarts_heffen",
+"t": "Laatste oefening: zijwaarts heffen. Alles geven!"
+},
+{
+"k": "round_zijwaarts_heffen",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met zijwaarts heffen."
+},
+{
+"k": "first_zijwaarts_heffen_met_pauze",
+"t": "Daar gaan we! We beginnen met zijwaarts heffen met pauze."
+},
+{
+"k": "next_zijwaarts_heffen_met_pauze",
+"t": "Rust. Hierna: zijwaarts heffen met pauze."
+},
+{
+"k": "last_zijwaarts_heffen_met_pauze",
+"t": "Laatste oefening: zijwaarts heffen met pauze. Alles geven!"
+},
+{
+"k": "round_zijwaarts_heffen_met_pauze",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met zijwaarts heffen met pauze."
+},
+{
+"k": "first_zijwaarts_heffen_licht",
+"t": "Daar gaan we! We beginnen met zijwaarts heffen, licht."
+},
+{
+"k": "next_zijwaarts_heffen_licht",
+"t": "Rust. Hierna: zijwaarts heffen, licht."
+},
+{
+"k": "last_zijwaarts_heffen_licht",
+"t": "Laatste oefening: zijwaarts heffen, licht. Alles geven!"
+},
+{
+"k": "round_zijwaarts_heffen_licht",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met zijwaarts heffen, licht."
+},
+{
+"k": "first_zittend_roeien",
+"t": "Daar gaan we! We beginnen met zittend roeien."
+},
+{
+"k": "next_zittend_roeien",
+"t": "Rust. Hierna: zittend roeien."
+},
+{
+"k": "last_zittend_roeien",
+"t": "Laatste oefening: zittend roeien. Alles geven!"
+},
+{
+"k": "round_zittend_roeien",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met zittend roeien."
+},
+{
+"k": "go_1",
+"t": "Go!"
+},
+{
+"k": "go_2",
+"t": "En gaan!"
+},
+{
+"k": "go_3",
+"t": "Start!"
+},
+{
+"k": "half_1",
+"t": "Halverwege. Hou vol!"
+},
+{
+"k": "half_2",
+"t": "Goed zo, je bent op de helft!"
+},
+{
+"k": "half_3",
+"t": "Mooi tempo, blijf gaan!"
+},
+{
+"k": "half_4",
+"t": "Je doet het super, ga door!"
+},
+{
+"k": "half_5",
+"t": "Nog even, je kunt dit!"
+},
+{
+"k": "half_6",
+"t": "Lekker bezig, adem rustig door."
+},
+{
+"k": "ten_1",
+"t": "Nog tien seconden!"
+},
+{
+"k": "ten_2",
+"t": "Laatste tien seconden, kom op!"
+},
+{
+"k": "ten_3",
+"t": "Nog tien, alles eruit!"
+},
+{
+"k": "done_1",
+"t": "Yes! Workout klaar. Wat goed van je!"
+},
+{
+"k": "done_2",
+"t": "Klaar! Lekker gedaan, tot morgen!"
+},
+{
+"k": "done_3",
+"t": "Top! Weer een workout in de pocket."
+},
+{
+"k": "done_quest",
+"t": "Lekker bezig! En je dagopdracht is ook gehaald."
+},
+{
+"k": "done_badge",
+"t": "Wauw, je hebt een nieuwe badge verdiend!"
+},
+{
+"k": "levelup",
+"t": "Level omhoog! Wat ben jij goed bezig."
+},
+{
+"k": "paused",
+"t": "Pauze. Neem je tijd."
+},
+{
+"k": "resume",
+"t": "Daar gaan we weer!"
+},
+{
+"k": "hello",
+"t": "Hoi! Ik ben je Fitboy coach. Klaar voor de workout?"
+},
+{
+"k": "first_lunges",
+"t": "Daar gaan we! We beginnen met lunges."
+},
+{
+"k": "next_lunges",
+"t": "Rust. Hierna: lunges."
+},
+{
+"k": "last_lunges",
+"t": "Laatste oefening: lunges. Alles geven!"
+},
+{
+"k": "round_lunges",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met lunges."
+},
+{
+"k": "first_lunges_kleine_stap",
+"t": "Daar gaan we! We beginnen met lunges, kleine stap."
+},
+{
+"k": "next_lunges_kleine_stap",
+"t": "Rust. Hierna: lunges, kleine stap."
+},
+{
+"k": "last_lunges_kleine_stap",
+"t": "Laatste oefening: lunges, kleine stap. Alles geven!"
+},
+{
+"k": "round_lunges_kleine_stap",
+"t": "Goed bezig! Drink even wat. De volgende ronde begint met lunges, kleine stap."
+}
+]
