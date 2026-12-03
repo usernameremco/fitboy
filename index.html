@@ -226,7 +226,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <label class="fl">Aanwijzing <span class="sub">(optioneel)</span><textarea id="cf-c" maxlength="140" rows="2" placeholder="Bijvoorbeeld: Grote stap naar voren, knie boven je enkel."></textarea></label>
 <p class="sub" style="margin:4px 0 10px">Fitboy kan een eigen oefening niet voordoen. Hij danst dan mee om je aan te moedigen. De coach noemt de naam.</p>
 <div style="display:flex;gap:8px"><button class="cta" id="cf-save" style="flex:1">Toevoegen</button><button class="restbtn" id="cf-cancel" style="margin:0">Annuleren</button></div></div>
-<div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaard terugzetten (5 oefeningen, 40/20 s)</button></div>
+<div style="padding:16px;display:grid;gap:10px"><button class="cta" data-go="home">Opslaan</button><button class="restbtn" id="b-def">Standaard terugzetten (10 oefeningen, 30/10 s)</button></div>
 </section>
 
 <section class="scr" id="s-progress" aria-label="Progress">
@@ -472,8 +472,9 @@ const VAR={
  jump_push_up:[{n:"Gewone push-ups",cue:"Lichaam recht, borst net boven de vloer.",a:"push_up"},null,{n:"Snelle spring-push-ups",cue:"Zonder pauze explosief omhoog."}]};
 const LVN=["Licht","Normaal","Zwaar"],RND_LV=[0,2,4];
 function exInfo(k){const lv=(S.lvlx&&S.lvlx[k]!=null)?S.lvlx[k]:1;const v=VAR[k]&&VAR[k][lv];const a=(v&&v.a)||k;return Object.assign({},EXD[a],{k:a,base:k,lv,n:v?v.n:EXD[k].n,cue:v?v.cue:EXD[k].cue});}
-const DEF=["jumping_jacks_2","air_squat","push_up","situps","burpee"];
-const WKS={full:{list:DEF,desc:"Vijf oefeningen voor je hele lichaam. 40 seconden werken, 20 seconden rust."}};
+const OLD_DEF=["jumping_jacks_2","air_squat","push_up","situps","burpee"];
+const DEF=["jumping_jacks_2","air_squat","bicycle_crunch","push_up","plank","lunge","pike_walk","air_squat","push_up","circle_crunch"];
+const WKS={full:{list:DEF,desc:"Tien oefeningen voor je hele lichaam. 30 seconden werken, 10 seconden rust."}};
 const LV=[[0,"Starter"],[300,"Beweger"],[800,"Doorzetter"],[1500,"Sporter"],[2500,"Atleet"],[4000,"Kampioen"],[6000,"Legende"]];
 const lvIdx=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i;};
 const QUESTS=[
@@ -489,8 +490,9 @@ const OUT=[{k:"blauw",n:"Blauw",c:"#2F6BF0"},{k:"groen",n:"Groen",c:"#1D9E75"},{
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem("fitboy")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("fitboy",JSON.stringify(v))}catch(e){}}};
 const DEMO=/[?&]demo/.test(location.search);
+function migrateDef(){if(Array.isArray(S.set)&&S.set.join()===OLD_DEF.join()&&(!S.workT||S.workT===40)&&(!S.restT||S.restT===20)){S.set=DEF.slice();S.workT=30;S.restT=10;}}
 let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:true,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
-if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=40;if(![10,15,20,30].includes(S.restT))S.restT=20;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
+migrateDef();if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=30;if(![10,15,20,30].includes(S.restT))S.restT=10;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
 S.rest=S.rest||[];S.done=S.done||{};S.badges=S.badges||[];S.wk="full";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 S.custom=Array.isArray(S.custom)?S.custom:[];
@@ -501,7 +503,7 @@ function setWk(){S.wk="full";EX=[];const R=Math.min(S.rounds,lvIdx(S.xp)>=RND_LV
 const save=()=>store.set(S);
 const iso=d=>d.toISOString().slice(0,10);const today=new Date();const tIso=iso(today);
 const PLAY=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`,PAUSE=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
-const WORK=()=>DEMO?8:S.workT||40,REST=()=>DEMO?4:S.restT||20;
+const WORK=()=>DEMO?8:S.workT||30,REST=()=>DEMO?4:S.restT||10;
 const dayNo=d=>Math.floor(new Date(iso(d)).getTime()/864e5);
 const questToday=()=>QUESTS[dayNo(today)%QUESTS.length];
 setWk();
@@ -566,9 +568,9 @@ let SEL=0;
 function renderEdit(){const icn=k=>`<svg viewBox="0 0 120 84" aria-hidden="true">${xi(k)}</svg>`;
  $("slots").innerHTML=S.set.map((k,i)=>`<div class="slot${i===SEL?" sel":""}"><span class="pic">${icn(k)}</span><button class="nm" data-slot="${i}">${esc(EXD[k].n)}<small>Plek ${i+1}${i===SEL?" · kies hieronder":""}</small></button><button class="mv" data-up="${i}" ${i===0?"disabled":""} aria-label="Omhoog">▲</button><button class="mv" data-dn="${i}" ${i===S.set.length-1?"disabled":""} aria-label="Omlaag">▼</button><button class="rm" data-rm="${i}" ${S.set.length<=3?"disabled":""} aria-label="Verwijderen">×</button></div>`).join("");
  $("b-add").disabled=S.set.length>=12;$("b-add").textContent=S.set.length>=12?"Maximaal 12 oefeningen":"+ Oefening toevoegen";
- $("seg-work").innerHTML=[20,30,40,45,60].map(v=>`<button class="${(S.workT||40)===v?"on":""}" data-wt="${v}">${v} s</button>`).join("");
- $("seg-rest").innerHTML=[10,15,20,30].map(v=>`<button class="${(S.restT||20)===v?"on":""}" data-rt="${v}">${v} s</button>`).join("");
- {const n=S.set.length,t=n*(S.workT||40)+(n-1)*(S.restT||20);$("ed-total").textContent=`${n} oefeningen · totaal ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} min per ronde`;}
+ $("seg-work").innerHTML=[20,30,40,45,60].map(v=>`<button class="${(S.workT||30)===v?"on":""}" data-wt="${v}">${v} s</button>`).join("");
+ $("seg-rest").innerHTML=[10,15,20,30].map(v=>`<button class="${(S.restT||10)===v?"on":""}" data-rt="${v}">${v} s</button>`).join("");
+ {const n=S.set.length,t=n*(S.workT||30)+(n-1)*(S.restT||10);$("ed-total").textContent=`${n} oefeningen · totaal ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} min per ronde`;}
  $("lib-h").textContent=`Kies een oefening voor plek ${SEL+1}`;
  $("lib").innerHTML=Object.keys(EXD).map(k=>`<div class="lt"><button class="${S.set[SEL]===k?"in":""}" data-pick="${k}"><div class="pic">${icn(k)}</div>${esc(EXD[k].n)}</button>${EXD[k].custom?`<button class="ldel" data-del="${k}" aria-label="${esc(EXD[k].n)} verwijderen">×</button>`:""}</div>`).join("")+`<button class="newx" data-newx="1"><div class="pic" style="background:transparent;border:1.5px dashed var(--line)"><span style="font:700 26px Outfit;color:var(--fb-blue)">+</span></div>Eigen oefening</button>`;}
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("tabs").style.display=(id==="s-play"||id==="s-done"||id==="s-edit")?"none":"grid";}
@@ -596,7 +598,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.outfit){S.outfit=b.dataset.outfit;save();renderProfile();window.FB3D&&FB3D.outfit(S.outfit);}});
 [["t-learn","learn"],["t-voice","voice"],["t-demo","demo"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S[k]=!S[k];save();renderProfile();}));
 $("reset").addEventListener("click",()=>{S.days=[];S.rest=[];S.total=0;S.minutes=0;S.done={};S.badges=[];S.xp=0;S.quests={};S.tried=[];S.lvlx={};S.rounds=1;S.rpe=[];save();renderProgress();});
-$("b-def").addEventListener("click",()=>{S.set=DEF.slice();S.workT=40;S.restT=20;SEL=0;save();setWk();renderEdit();});
+$("b-def").addEventListener("click",()=>{S.set=DEF.slice();S.workT=30;S.restT=10;SEL=0;save();setWk();renderEdit();});
 $("b-rest").addEventListener("click",()=>{if(active(tIso)||restThisWeek()>=2)return;S.rest.push(tIso);checkBadges();save();renderPlan();});
 // stem
 function nlVoices(){try{return speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));}catch(e){return[];}}
@@ -656,7 +658,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  raf=requestAnimationFrame(tick);}
 function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
  const fresh=S.set.filter(k=>!S.tried.includes(k));const q=questToday();const qok=!S.quests[tIso]&&q.ok({paused:W.paused,slow:W.slow,hour:new Date().getHours(),set:S.set,fresh:fresh.length});
- const stNow=streak();const baseXP=Math.min(250,Math.max(50,Math.round(S.set.length*(S.workT||40)/2/5)*5));const lines=[["Workout klaar",baseXP],...(nRounds()>1?[[`Extra ronde${nRounds()>2?"s":""}`,50*(nRounds()-1)]]:[]),[`Streakbonus (${stNow} ${stNow===1?"dag":"dagen"})`,10*Math.min(stNow,10)]];
+ const stNow=streak();const baseXP=Math.min(250,Math.max(50,Math.round(S.set.length*(S.workT||30)/2/5)*5));const lines=[["Workout klaar",baseXP],...(nRounds()>1?[[`Extra ronde${nRounds()>2?"s":""}`,50*(nRounds()-1)]]:[]),[`Streakbonus (${stNow} ${stNow===1?"dag":"dagen"})`,10*Math.min(stNow,10)]];
  if(fresh.length)lines.push([`Nieuwe oefening${fresh.length>1?"en":""}`,25*fresh.length]);if(qok){lines.push(["Dagopdracht",50]);S.quests[tIso]=q.k;}
  S.tried=[...new Set([...S.tried,...S.set])];const gain=lines.reduce((a,l)=>a+l[1],0);const lv0=lvIdx(S.xp);S.xp+=gain;const lv1=lvIdx(S.xp);
  const nb=checkBadges();save();
