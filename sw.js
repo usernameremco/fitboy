@@ -1,5 +1,5 @@
 // Fitboy service worker: de pagina zelf eerst van internet (zodat updates meteen binnenkomen), de rest uit de bewaarde kopie.
-const V="fitboy-v15";
+const V="fitboy-v16";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./fitboy.txt","./body_blauw.jpg","./Ch42_1001_Normal.jpg","./Ch42_1001_Glossiness.jpg","./Ch42_1001_Specular.jpg","./Ch42_1002_Diffuse.png",
  "./jumping_jacks_2.txt","./air_squat.txt","./push_up.txt","./situps.txt","./burpee.txt"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));});
