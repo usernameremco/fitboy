@@ -197,6 +197,22 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .sh-ic svg{width:96px;height:68px;border-radius:18px;background:linear-gradient(160deg,#4C8BFF,#2F5FE0)}
 .sh-b{display:grid;gap:10px}
 /* tekst onder de animatie blijft rustig staan */
+.tourcard{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;padding:12px 14px;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(120deg,rgba(255,176,32,.14),rgba(76,139,255,.10));color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tourcard .tc-t{flex:1;display:flex;flex-direction:column}.tourcard small{color:var(--nmuted);font-size:13px;margin-top:2px}.tourcard b{font-size:16px}
+.tour{background:#0E1626;color:#fff;min-height:100%;padding:0 0 40px}
+.t-top{display:flex;align-items:center;gap:10px;padding:16px 16px 6px}.t-top h1{margin:0;font-size:26px}
+.t-rows{margin:8px 16px;display:grid;gap:8px}
+.t-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#162038;border:1px solid #24304b}
+.t-row.cur{border-color:#C6F432}.t-tx{flex:1;display:flex;flex-direction:column;font-weight:700}.t-tx small{color:#8fa0bd;font-weight:500;font-size:12px}.t-tx em{font-style:normal;color:#cfd8e8;font-weight:500;font-size:13px}
+.t-row b{font-size:15px}.t-row .w{color:#C6F432}.t-row .l{color:#FF6B81}.t-row .n{color:#0E1626;background:#C6F432;padding:3px 10px;border-radius:99px;font-size:13px}.t-row .o{color:#56627a}
+.t-card{margin:16px;padding:20px;border-radius:22px;background:#18223A;border:1px solid #26324D;text-align:center}
+.t-card h2{margin:6px 0 8px;font-size:24px}.t-card p{color:#aab6cc;margin:0 0 18px;line-height:1.45}.t-card small{color:#8fa0bd}
+.t-vs{display:flex;justify-content:center;align-items:center;gap:12px;font-weight:700;color:#cfd8e8}.t-vs i{font-style:normal;color:#FFB020;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.t-step{display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 10px}.t-step b{font-size:64px;min-width:110px;font-variant-numeric:tabular-nums}.t-step .ib{width:58px;height:58px;font-size:30px;border-radius:50%}
+.t-q{display:flex;justify-content:center;gap:12px;margin-bottom:18px}.t-q button{background:#22304d;color:#fff;border:0;border-radius:99px;padding:8px 18px;font:600 15px Inter,system-ui}
+.t-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.t-board div{background:#111a2e;border-radius:16px;padding:12px}.t-board span{display:block;color:#8fa0bd;font-size:13px}.t-board b{font-size:48px;font-variant-numeric:tabular-nums}
+.t-recs{margin:0 16px}.t-recs h3{font-size:16px;margin:6px 0 8px}.t-recs div{display:flex;flex-wrap:wrap;gap:8px}.t-recs span{background:#162038;border-radius:99px;padding:6px 12px;font-size:13px;color:#cfd8e8}.t-recs b{color:#C6F432;margin-left:4px}
+.t-note{margin:14px 20px 0;color:#6f7f9c;font-size:13px;text-align:center}
 #pl-phase{display:none!important}
 #pl-cue{min-height:63px;line-height:21px;transition:none}
 </style></head><body>
@@ -221,6 +237,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <button class="restbtn" id="b-rest">Vandaag een rustdag nemen</button>
 </div>
 <div class="quest" id="quest"></div>
+<button class="tourcard" id="tourcard" data-go="tour"></button>
 <div class="sec"><div class="sechd"><h3>Oefeningen</h3><button data-go="edit">Aanpassen</button></div><div id="list"></div></div>
 </section>
 
@@ -286,6 +303,10 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <button class="ib" id="b-next" aria-label="Volgende oefening"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10-7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg></button></div>
 </section>
 
+<section class="scr tour" id="s-tour" aria-label="Toernooi">
+<div class="t-top"><button class="ib" id="t-back" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Toernooi</h1></div>
+<div id="t-body"></div>
+</section>
 <section class="scr done" id="s-done" aria-label="Workout klaar">
 <canvas id="conf" aria-hidden="true"></canvas>
 <div class="burst"><svg viewBox="0 0 220 220" aria-hidden="true"><g stroke="#C6F432" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M110 8v22M110 190v22M8 110h22M190 110h22M38 38l15 15M167 167l15 15M38 182l15-15M167 53l15-15"/></g></svg><div class="cheerfig" id="d-fig" aria-hidden="true"></div><div class="badge"><svg width="44" height="52" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c1 4 6 6 6 13a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5C9 10 10 11.5 11 12c0-4-1-7 1-11z" fill="#1B2600"/></svg><span id="d-streak">1</span></div></div>
@@ -496,7 +517,7 @@ function setWk(){S.wk="full";EX=[];const R=Math.min(S.rounds,lvIdx(S.xp)>=RND_LV
 const save=()=>store.set(S);
 const iso=d=>d.toISOString().slice(0,10);const today=new Date();const tIso=iso(today);
 const PLAY=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`,PAUSE=`<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
-const WORK=()=>DEMO?8:S.workT||30,REST=()=>DEMO?4:S.restT||10;
+const WORK=()=>DEMO?8:W.mode==="tour"?30:S.workT||30,REST=()=>DEMO?4:S.restT||10;
 const dayNo=d=>Math.floor(new Date(iso(d)).getTime()/864e5);
 const questToday=()=>QUESTS[dayNo(today)%QUESTS.length];
 setWk();
@@ -513,6 +534,7 @@ function restThisWeek(){const mon=new Date(today);mon.setDate(today.getDate()-((
 const HEART=f=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?"#FF6B81":"none"}" stroke="${f?"#FF6B81":"rgba(255,255,255,.6)"}" stroke-width="2"/></svg>`;
 const BADGES=[
  {k:"b1",n:"Eerste workout",ic:"1",ok:()=>S.total>=1},
+ {k:"tour",n:"Toernooi gewonnen",ic:"T",ok:()=>(S.twins||0)>=1},
  {k:"b3",n:"3 dagen op rij",ic:"3",ok:()=>streak()>=3},
  {k:"b7",n:"Week vol",ic:"7",ok:()=>streak()>=7},
  {k:"b10",n:"10 workouts",ic:"10",ok:()=>S.total>=10},
@@ -524,7 +546,7 @@ const BADGES=[
  {k:"own",n:"Eigen workout",ic:"✎",ok:()=>S.set.some((k,i)=>k!==DEF[i])&&S.total>=1},
  {k:"q5",n:"5 dagopdrachten",ic:"Q",ok:()=>Object.keys(S.quests).length>=5},
  {k:"lv3",n:"Level 3 gehaald",ic:"L3",ok:()=>lvIdx(S.xp)>=2}];
-const BART={b1:["sneaker",{}],b3:["flame",{c:"volt",t:"3"}],b7:["shield",{c:"blue",icon:"check"}],b10:["target",{c:"blue",t:"10"}],b25:["mountain",{c:"orange",t:"25"}],min:["watch",{c:"silver"}],b50:["rocket",{}],rest:["moon",{c:"purple"}],m1:["mountain",{}],own:["sliders",{}],q5:["target",{}],lv3:["crown",{c:"gold"}]};const bart=k=>BART[k]||["cup",{c:"gold"}];
+const BART={b1:["sneaker",{}],b3:["flame",{c:"volt",t:"3"}],b7:["shield",{c:"blue",icon:"check"}],b10:["target",{c:"blue",t:"10"}],b25:["mountain",{c:"orange",t:"25"}],min:["watch",{c:"silver"}],b50:["rocket",{}],rest:["moon",{c:"purple"}],m1:["mountain",{}],own:["sliders",{}],q5:["target",{}],lv3:["crown",{c:"gold"}],tour:["cup",{c:"gold"}]};const bart=k=>BART[k]||["cup",{c:"gold"}];
 function checkBadges(){const nw=[];for(const b of BADGES)if(!S.badges.includes(b.k)&&b.ok()){S.badges.push(b.k);nw.push(b);}return nw;}
 function renderPlan(){const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));
  $("week").innerHTML=["M","D","W","D","V","Z","Z"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d);return `<div class="day${k===tIso?" today":""}${S.days.includes(k)?" fin":S.rest.includes(k)?" rst":""}"><b>${l}</b><i></i></div>`}).join("");
@@ -566,11 +588,11 @@ function renderEdit(){const icn=k=>`<svg viewBox="0 0 120 84" aria-hidden="true"
  {const n=S.set.length,t=n*(S.workT||30)+(n-1)*(S.restT||10);$("ed-total").textContent=`${n} oefeningen · totaal ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} min per ronde`;}
  $("lib-h").textContent=`Kies een oefening voor plek ${SEL+1}`;
  $("lib").innerHTML=Object.keys(EXD).filter(k=>!EXD[k].hidden).map(k=>`<div class="lt"><button class="${S.set[SEL]===k?"in":""}" data-pick="${k}"><div class="pic">${icn(k)}</div>${esc(EXD[k].n)}</button>${EXD[k].custom?`<button class="ldel" data-del="${k}" aria-label="${esc(EXD[k].n)} verwijderen">×</button>`:""}</div>`).join("")+`<button class="newx" data-newx="1"><div class="pic" style="background:transparent;border:1.5px dashed var(--line)"><span style="font:700 26px Outfit;color:var(--fb-blue)">+</span></div>Eigen oefening</button>`;}
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("tabs").style.display=(id==="s-play"||id==="s-done"||id==="s-edit")?"none":"grid";}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("tabs").style.display=(id==="s-play"||id==="s-done"||id==="s-edit"||id==="s-tour")?"none":"grid";}
 function tab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));show("s-"+t);if(t==="plan")renderPlan();if(t==="progress")renderProgress();if(t==="profile")renderProfile();}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.tab)tab(b.dataset.tab);else if(b.dataset.tabGo)tab(b.dataset.tabGo);
- else if(b.dataset.go==="start")startWorkout(0);else if(b.dataset.go==="home"){tab("plan");}
+ else if(b.dataset.go==="start")startWorkout(0);else if(b.dataset.go==="tour"){renderTour();show("s-tour");}else if(b.dataset.go==="home"){tab("plan");}
  else if(b.dataset.lvc){const k=b.dataset.lvc;const v=exInfo(k).lv;S.lvlx[k]=(v+1)%3;save();setWk();renderPlan();}
  else if(b.dataset.rounds){S.rounds=+b.dataset.rounds;save();setWk();renderPlan();}
  else if(b.dataset.rpe){rpe(+b.dataset.rpe);}
@@ -635,7 +657,7 @@ let WL=null,inWorkout=false;
 async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
-function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;W.play=true;$("s-play").classList.remove("is-paused");setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+function startWorkout(i,cust){if(cust){EX=cust;W.mode="tour";}else{setWk();W.mode="";}wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;W.play=true;$("s-play").classList.remove("is-paused");setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML=fail3D(err);});
  else $("msg").innerHTML=fail3D("module");}
@@ -655,7 +677,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
   if(after!==before&&after<=3&&after>0)sig(after===1?"last":"tick");
   if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayN([rnd("half",6)],["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayN([rnd("ten",3)],["ten"]);}}
-  if(W.rem<=0){if(W.phase==="ready"){sig("go");enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}sig("end");enter("rest");}else{W.i++;sig("go");enter("work");}}}
+  if(W.rem<=0){if(W.phase==="ready"){sig("go");enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){if(W.mode==="tour"){tourDone();return;}finish();return;}sig("end");enter("rest");}else{W.i++;sig("go");enter("work");}}}
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&EXD[EX[W.i].base]&&EXD[EX[W.i].base].custom){$("pl-phase").textContent="";}else if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
@@ -682,6 +704,37 @@ function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";const WT=
   else{const n=[...WT].reverse().find(x=>x<wt);if(n){S.workT=n;msg=`Volgende keer ${n} seconden per oefening.`;}else{const r=RT.find(x=>x>rt);if(r){S.restT=r;msg=`Volgende keer ${r} seconden rust.`;}else msg="Neem gerust de rust die je nodig hebt.";}}}
  else msg=v===3?"Pittig is precies goed: zo word je sterker. We houden het zo.":"Mooi. We houden het zo.";
  save();setWk();$("d-rpe").innerHTML=`<div class="res">${msg}</div>`;}
+// ===== Toernooi tegen AI =====
+const T_EX={jumping_jacks_2:{n:32,u:"jumping jacks"},air_squat:{n:22,u:"squats"},push_up:{n:14,u:"push-ups"},lunge:{n:18,u:"lunges",t:"Elk been telt."},mountain_climber:{n:40,u:"knieën",t:"Elke knie telt."},burpee:{n:9,u:"burpees"},bicycle_crunch:{n:30,u:"fietscrunches",t:"Elke kant telt."},glute_bridge:{n:20,u:"bilbruggen"},superman:{n:14,u:"supermans"},standing_jump:{n:16,u:"sprongen"}};
+const T_OPP=[{r:"Kwartfinale",n:"Robo Rik",f:.82,c:"blue"},{r:"Halve finale",n:"Turbo Tess",f:.95,c:"orange"},{r:"Finale",n:"Fitboy AI",f:1.07,c:"gold"}];
+function tourNew(){const ks=Object.keys(T_EX).filter(k=>EXD[k]);for(let i=ks.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ks[i],ks[j]]=[ks[j],ks[i]];}S.tour={ex:ks.slice(0,3),r:0,res:[],over:false};save();}
+function tourAI(r){const k=S.tour.ex[r];const tb=S.tbest||{};const base=tb[k]||T_EX[k].n;return Math.max(3,Math.round(base*T_OPP[r].f*(0.93+Math.random()*0.14)));}
+function renderTourCard(){const el=$("tourcard");if(!el)return;const t=S.tour;const sub=t&&!t.over&&t.r>0?`Bezig: ${T_OPP[t.r].r} tegen ${T_OPP[t.r].n}`:`3 rondes · win van ${T_OPP.map(o=>o.n).join(", ")}`;el.innerHTML=`<span class="tc-ic">${ART.art("cup",{c:"gold",size:44})}</span><span class="tc-t"><b>Toernooi tegen AI</b><small>${sub}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>`;}
+function renderTour(){if(!S.tour||S.tour.over&&!S.tour.show)tourNew();const t=S.tour;const rows=T_OPP.map((o,i)=>{const k=t.ex[i],e=EXD[k],res=t.res[i];const st=res?(res.me>res.ai?`<b class="w">${res.me} – ${res.ai}</b>`:`<b class="l">${res.me} – ${res.ai}</b>`):(i===t.r&&!t.over?`<b class="n">Nu</b>`:`<b class="o">–</b>`);
+ return `<div class="t-row${i===t.r&&!t.over?" cur":""}"><span class="t-av">${ART.art("cup",{c:o.c==="gold"?"gold":o.c==="orange"?"orange":"blue",size:34})}</span><span class="t-tx"><small>${o.r}</small>${esc(o.n)}<em>${esc(e.n)}</em></span>${st}</div>`}).join("");
+ let main="";
+ if(!t.over){const o=T_OPP[t.r],k=t.ex[t.r],x=T_EX[k];main=`<div class="t-card"><div class="t-vs"><span>Jij</span><i>vs</i><span>${esc(o.n)}</span></div><h2>${esc(EXD[k].n)}</h2><p>Doe er in 30 seconden zoveel mogelijk. Tel goed mee! ${x.t||""}</p><button class="cta" id="t-go">Start ${o.r.toLowerCase()}</button></div>`;}
+ else{const won=t.res.length===3&&t.res.every(r=>r.me>r.ai);main=`<div class="t-card">${won?`<h2>Toernooiwinnaar! 🏆</h2><p>Je hebt alle AI-tegenstanders verslagen.</p>`:`<h2>Uitgeschakeld</h2><p>${esc(T_OPP[t.res.length-1].n)} was deze keer sterker. Volgende keer beter!</p>`}<button class="cta" id="t-new">Nieuw toernooi</button></div>`;}
+ const tb=S.tbest||{};const recs=Object.keys(tb).filter(k=>EXD[k]).map(k=>`<span>${esc(EXD[k].n)} <b>${tb[k]}</b></span>`).join("");
+ $("t-body").innerHTML=`<div class="t-rows">${rows}</div>${main}${recs?`<div class="t-recs"><h3>Jouw records (30 s)</h3><div>${recs}</div></div>`:""}<p class="t-note">Je tegenstanders passen zich aan je records aan: hoe beter jij wordt, hoe sterker zij worden.</p>`;
+ if($("t-go"))$("t-go").onclick=()=>{const k=t.ex[t.r];startWorkout(0,[Object.assign(exInfo(k),{round:1})]);};
+ if($("t-new"))$("t-new").onclick=()=>{tourNew();renderTour();};}
+function tourDone(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();sig("done");W.mode="";const t=S.tour,k=t.ex[t.r],x=T_EX[k];let n=Math.round((S.tbest&&S.tbest[k]||x.n)*0.8);
+ const draw=()=>{$("t-body").innerHTML=`<div class="t-card t-score"><small>${T_OPP[t.r].r}</small><h2>Hoeveel ${esc(x.u)} deed je?</h2><p>${x.t||"Tel eerlijk, ook als het tegenvalt."}</p><div class="t-step"><button class="ib" id="t-m" aria-label="Eén minder">−</button><b id="t-n">${n}</b><button class="ib" id="t-p" aria-label="Eén meer">+</button></div><div class="t-q"><button id="t-m5">−5</button><button id="t-p5">+5</button></div><button class="cta" id="t-ok">Bekijk de uitslag</button></div>`;
+  const set=v=>{n=Math.max(0,Math.min(200,v));$("t-n").textContent=n;};$("t-m").onclick=()=>set(n-1);$("t-p").onclick=()=>set(n+1);$("t-m5").onclick=()=>set(n-5);$("t-p5").onclick=()=>set(n+5);$("t-ok").onclick=()=>tourReveal(n);};
+ show("s-tour");draw();}
+function tourReveal(me){const t=S.tour,r=t.r,k=t.ex[r],ai=tourAI(r);if(me===ai)me=me;const o=T_OPP[r];
+ $("t-body").innerHTML=`<div class="t-card t-rev"><small>${o.r}: ${esc(EXD[k].n)}</small><div class="t-board"><div><span>Jij</span><b>${me}</b></div><div><span>${esc(o.n)}</span><b id="t-ai">0</b></div></div><h2 id="t-res">&nbsp;</h2><p id="t-sub">&nbsp;</p><button class="cta" id="t-next" style="visibility:hidden">Verder</button></div>`;
+ let v=0;const step=Math.max(1,Math.round(ai/24));const iv=setInterval(()=>{v=Math.min(ai,v+step);$("t-ai").textContent=v;tone(520+v*4,.05,0,.12);if(v>=ai){clearInterval(iv);done();}},55);
+ function done(){const win=me>ai,tie=me===ai;S.tbest=S.tbest||{};if(me>(S.tbest[k]||0))S.tbest[k]=me;
+  if(tie){$("t-res").textContent="Gelijkspel!";$("t-sub").textContent="Bij gelijkspel mag je deze ronde opnieuw doen.";$("t-next").textContent="Opnieuw";$("t-next").onclick=()=>{renderTour();};}
+  else if(win){t.res[r]={me,ai};S.xp+=40;sig("end");if(r===2){t.over=true;t.show=true;S.twins=(S.twins||0)+1;S.xp+=150;const nb=checkBadges();confetti();$("t-res").textContent="Toernooi gewonnen! 🏆";$("t-sub").textContent=`+190 XP${nb.length?" · nieuwe badge: "+nb.map(b=>b.n).join(", "):""}`;$("t-next").textContent="Bekijk het toernooi";}
+   else{t.r++;$("t-res").textContent="Gewonnen!";$("t-sub").textContent=`Door naar de ${T_OPP[t.r].r.toLowerCase()} tegen ${T_OPP[t.r].n}. +40 XP`;$("t-next").textContent="Verder";}
+   $("t-next").onclick=()=>renderTour();}
+  else{t.res[r]={me,ai};t.over=true;t.show=true;$("t-res").textContent="Verloren";$("t-sub").textContent=`${o.n} deed er ${ai}. Probeer het opnieuw!`;$("t-next").textContent="Terug naar het toernooi";$("t-next").onclick=()=>renderTour();}
+  save();$("t-next").style.visibility="visible";}}
+$("t-back").addEventListener("click",()=>{if(S.tour&&S.tour.over){S.tour.show=false;}save();tab("plan");});
+{const _rp=renderPlan;renderPlan=function(){_rp();renderTourCard();};}renderTourCard();
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("conf"),r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext("2d");
  const cols=["#C6F432","#4C8BFF","#FFB020","#FF6B81","#FFFFFF"];const P=Array.from({length:50},()=>({x:r.width/2,y:r.height*0.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();const f=t=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}if(t-t0<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);};requestAnimationFrame(f);}
@@ -691,7 +744,7 @@ $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else
 function sheet(html){$("sheet").innerHTML=html;$("shbg").hidden=false;}
 function hideSheet(){$("shbg").hidden=true;}
 function exSheet(i){const k=S.set[i];const e=exInfo(k);sheet(`<div class="sh-ic"><svg viewBox="0 0 120 84" aria-hidden="true">${xi(k)}</svg></div><h3>${esc(e.n)}</h3><p>${esc(e.cue||"")}</p><div class="sh-b"><button class="cta" id="sh-start">Start vanaf hier</button><button class="restbtn" id="sh-close">Sluiten</button></div>`);$("sh-start").onclick=()=>{hideSheet();startWorkout(i);};$("sh-close").onclick=hideSheet;}
-function stopNow(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel();AU.pause();}catch(e){}hideSheet();tab("plan");}
+function stopNow(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel();AU.pause();}catch(e){}hideSheet();if(W.mode==="tour"){W.mode="";renderTour();show("s-tour");}else tab("plan");}
 function setPause(p){W.play=!p;if(p)W.paused=true;$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);$("s-play").classList.toggle("is-paused",!W.play);}
 $("b-close").addEventListener("click",()=>{const was=W.play;setPause(true);sheet(`<h3>Workout stoppen?</h3><p>Je voortgang van deze workout telt dan niet mee.</p><div class="sh-b"><button class="cta" id="sh-go">Doorgaan</button><button class="restbtn" id="sh-stop">Stoppen</button></div>`);$("sh-go").onclick=()=>{hideSheet();if(was)setPause(false);};$("sh-stop").onclick=stopNow;});
 $("pausecov").addEventListener("click",()=>{setPause(false);sayN(["resume"],["resume"]);});
