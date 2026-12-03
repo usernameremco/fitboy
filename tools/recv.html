@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Fitboy coach ontvangen</title>
+<body style="font:16px system-ui;padding:24px">Bezig met ontvangen…<div id="s"></div>
+<script>
+const parts=[];let name="fitboy-coach.json";
+window.addEventListener("message",e=>{
+  if(e.origin!=="https://huggingface.co")return;
+  const m=e.data||{};
+  if(m.type==="chunk"){parts.push(m.data);document.getElementById("s").textContent=parts.length+" delen";}
+  else if(m.type==="done"){name=m.name||name;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();document.body.firstChild.textContent="Klaar: "+name;e.source.postMessage({type:"saved"},e.origin);}
+});
+if(window.opener)window.opener.postMessage({type:"ready"},"https://huggingface.co");
+</script></body></html>
