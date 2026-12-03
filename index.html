@@ -399,11 +399,11 @@ stretch_3:`${bg(60,42,32)}${sh(60,22)}${L("62,32 56,52",V,13)}${L("48,73 56,52 7
 stretch_4:`${bg(60,44,32)}${sh(60,40)}${L("58,30 60,50",V,13)}${L("60,50 74,58 74,73",V)}${L("60,50 42,64 26,72",V)}${H(57,20,V)}${mo("M86 30 l6 6 -6 6")}`,
 lunge:`${bg(60,44,32)}${sh(60,38)}${L("60,26 60,48",V,13)}${L("60,48 76,56 76,73",V)}${L("60,48 46,62 32,73",V)}${L("60,30 54,48",Wt,7)}${H(60,16,V)}<rect x="48" y="49" width="12" height="6" rx="2" fill="#fff"/>`,
 calf_raise:`${bg(60,42,32)}${sh(60,18)}${L("60,26 60,48",V,13)}${L("55,70 58,48 62,48 65,70",V)}${L("56,30 50,48",Wt,7)}${L("64,30 70,48",Wt,7)}${H(60,16,V)}${mo("M82 56 v-14 M77 47 l5 -6 5 6")}`,
-jogging:`${bg(60,42,32)}${sh(60,26)}${L("54,30 44,40 50,48",Wt)}${L("62,28 74,36 82,30",Wt)}${L("60,26 56,48",V,13)}${L("56,48 70,58 66,72",V)}${L("56,48 46,60 36,62",V)}${H(63,15,V)}${mo("M22 34 h12 M18 44 h12")}`};})();
+jogging:`${bg(60,42,32)}${sh(60,26)}${L("54,30 44,40 50,48",Wt)}${L("62,28 74,36 82,30",Wt)}${L("60,26 56,48",V,13)}${L("56,48 70,58 66,72",V)}${L("56,48 46,60 36,62",V)}${H(63,15,V)}${mo("M22 34 h12 M18 44 h12")}`,
 glute_bridge:`${bg(60,46,30)}${sh(60,66)}${L("28,64 58,66",Wt,7)}${L("24,62 62,46",V,13)}${L("62,46 82,38 88,66",V)}${H(16,60,V)}${mo("M60 30 v-12 M55 23 l5 -6 5 6")}`,
 superman:`${bg(60,46,30)}${sh(60,68)}${L("34,52 12,42",Wt,7)}${L("34,54 72,62",V,13)}${L("72,62 104,50",V)}${H(28,46,V)}${mo("M58 40 v-12 M53 33 l5 -6 5 6")}`,
 side_plank:`${bg(60,46,30)}${sh(60,68)}${L("38,46 38,68 52,68",Wt,7)}${L("40,44 42,16",Wt,7)}${L("38,46 74,56",V,13)}${L("74,56 104,66",V)}${H(28,40,V)}`,
-mountain_climber:`${bg(60,46,30)}${sh(60,68)}${L("30,42 30,68",Wt,7)}${L("30,42 70,50",V,13)}${L("70,50 104,66",V)}${L("70,50 48,58 62,64",V)}${H(20,36,V)}${mo("M84 40 h-14")}`,
+mountain_climber:`${bg(60,46,30)}${sh(60,68)}${L("30,42 30,68",Wt,7)}${L("30,42 70,50",V,13)}${L("70,50 104,66",V)}${L("70,50 48,58 62,64",V)}${H(20,36,V)}${mo("M84 40 h-14")}`};})();
 
 const {ICONS,art}=(()=>{const V="#C6F432",W="#FFFFFF";
 const L=(pts,c,w)=>`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${w||9}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -439,11 +439,11 @@ const EXD={
  stretch_4:{n:"Heupbuigers rekken",cue:"Grote stap naar voren, achterste knie laag. Duw je heup rustig naar voren.",floor:false,lock:false},
  lunge:{n:"Lunges",cue:"Om en om een grote stap naar voren. Zak tot je achterste knie bijna de grond raakt en duw terug.",floor:false,lock:false},
  calf_raise:{n:"Kuitheffen",cue:"Kom rustig op je tenen en zak gecontroleerd terug. Hou je eventueel vast aan een muur.",floor:false,lock:true},
- jogging:{n:"Joggen op de plek",cue:"Knieën licht omhoog, armen in een hoek van 90 graden mee.",floor:false,lock:true}};
+ jogging:{n:"Joggen op de plek",cue:"Knieën licht omhoog, armen in een hoek van 90 graden mee.",floor:false,lock:true},
  glute_bridge:{n:"Bilbrug",cue:"Op je rug, voeten plat op de grond. Duw je heupen omhoog tot je lichaam een rechte lijn is en zak rustig terug.",floor:true,lock:true},
  superman:{n:"Superman",cue:"Op je buik, armen gestrekt naar voren. Til armen, borst en benen tegelijk een stukje op en hou even vast.",floor:true,lock:true},
  side_plank:{n:"Zijplank",cue:"Op je onderarm, elleboog onder je schouder. Heupen omhoog, lichaam in één lijn. Halverwege wissel je van kant.",floor:true,lock:true},
- mountain_climber:{n:"Mountain climbers",cue:"Hoge plank, handen onder je schouders. Trek om en om snel je knie naar je borst.",floor:true,lock:true},
+ mountain_climber:{n:"Mountain climbers",cue:"Hoge plank, handen onder je schouders. Trek om en om snel je knie naar je borst.",floor:true,lock:true}};
 const VAR={};
 const LVN=["Licht","Normaal","Zwaar"],RND_LV=[0,2,4];
 function exInfo(k){return Object.assign({},EXD[k],{k,base:k,lv:1});}
