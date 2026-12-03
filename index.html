@@ -632,8 +632,14 @@ function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
 function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
- if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML="Het 3D-figuur kon niet laden.<br>"+String(err&&err.message||err).slice(0,120);});
- else $("msg").textContent="Het 3D-figuur kon niet laden.";}
+ if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML=fail3D(err);});
+ else $("msg").innerHTML=fail3D("module");}
+function fail3D(err){const e=String(err&&err.message||err||"");let why="";
+ try{const c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))why="Dit toestel ondersteunt geen 3D (WebGL staat uit of ontbreekt).";}catch(x){}
+ if(!why&&/fetch|network|load failed|Failed to fetch|import/i.test(e))why="Geen verbinding met de 3D-bibliotheek. Probeer het met wifi of mobiele data, zonder contentblocker.";
+ if(!why&&e==="module")why="Je browser is te oud voor het 3D-figuur. Update iOS of je browser.";
+ const ua=navigator.userAgent.match(/OS [\d_]+|Android [\d.]+|Chrome\/\d+|Version\/[\d.]+/g)||[];
+ return `Het 3D-figuur kon niet laden.<br><span style="font-size:13px;opacity:.85">${why||"Onbekende fout."}</span><br><span style="font-size:11px;opacity:.6">${(e+" · "+ua.join(" ")).slice(0,160).replace(/</g,"&lt;")}</span>`;}
 function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;
  if(ph==="ready"){const e=EX[W.i];$("s-play").classList.add("rest");$("pl-cnt").innerHTML=`<span class="restlbl">Maak je klaar</span>`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("pl-phase").textContent="Ga alvast in de startpositie staan";$("restchip").innerHTML="";sayK(["start",exKey(e)]);$("rg").setAttribute("stroke","url(#gr)");$("rg-track").setAttribute("stroke","#4a3505");W.fromReady=true;apply3D();return;}const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
  if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayK(W.fromReady?["go"]:W.i===0?["start",exKey(e)]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
@@ -685,7 +691,6 @@ $("b-speed").addEventListener("click",()=>{W.speed=W.speed<1?1:0.75;setSpeedLabe
 window.FBUI={renderPlan};renderPlan();
 }
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 const FILES={model:"fitboy.txt"};
 const SIZES={"fitboy.txt":3745376,"jumping_jacks_2.txt":611068,"air_squat.txt":726420,"push_up.txt":617364,"situps.txt":787240,"burpee.txt":923324,"plank.txt":703616,"bicycle_crunch.txt":468160,"cross_jumps.txt":650944,"quick_steps.txt":1217088,"jump_push_up.txt":525760,"jogging.txt":730048,"circle_crunch.txt":701564,"pike_walk.txt":1223188,"salsa.txt":1501416,"standing_jump.json":94629,"stretch_1.json":49673,"stretch_2.json":134235,"stretch_3.json":49319,"stretch_4.json":49999,"lunge.json":54424,"db_squat.json":78402,"calf_raise.json":56724,"upright_row.json":59706,"curl.json":61934,"curl_rot.json":127854,"lateral_raise.json":117882,"seated_row.json":61722,"biceps_pose.json":188151};
@@ -700,7 +705,7 @@ function fitFrame(ex){// voorbeeldframes samplen en de camera zo zetten dat alle
  a.stop();box.min.y=Math.min(box.min.y,0);box.max.y+=14;const c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
  const az=ex.floor?1.25:0.45,el=ex.floor?0.32:0.18;const span=Math.max(s.y*1.08,Math.max(s.x,s.z)*0.95)+30;const dist=span/2/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.02;
  frames[ex.k]={target:c,pos:new THREE.Vector3(c.x+dist*Math.sin(az)*Math.cos(el),c.y+dist*Math.sin(el),c.z+dist*Math.cos(az)*Math.cos(el))};}
-async function init(canvas,progress,keys){THREE=await import("three");({FBXLoader}=await import("three/addons/loaders/FBXLoader.js"));
+async function init(canvas,progress,keys){THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/+esm");({FBXLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/FBXLoader.js/+esm"));
  const TOTAL=SIZES[FILES.model]+keys.reduce((a,k)=>a+(SIZES[k+".txt"]||SIZES[k+".json"]||5e5),0);let got=0;const tick=n=>{got+=n;progress(Math.min(1,got/TOTAL));};
  R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.background=new THREE.Color(0x0E1A30);
