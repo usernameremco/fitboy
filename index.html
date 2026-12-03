@@ -213,6 +213,12 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .t-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.t-board div{background:#111a2e;border-radius:16px;padding:12px}.t-board span{display:block;color:#8fa0bd;font-size:13px}.t-board b{font-size:48px;font-variant-numeric:tabular-nums}
 .t-recs{margin:0 16px}.t-recs h3{font-size:16px;margin:6px 0 8px}.t-recs div{display:flex;flex-wrap:wrap;gap:8px}.t-recs span{background:#162038;border-radius:99px;padding:6px 12px;font-size:13px;color:#cfd8e8}.t-recs b{color:#C6F432;margin-left:4px}
 .t-note{margin:14px 20px 0;color:#6f7f9c;font-size:13px;text-align:center}
+.opp{display:flex;align-items:center;gap:10px;margin:0 16px 4px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:background .3s,border-color .3s}
+.opp[hidden]{display:none}.o-tx{flex:1;display:flex;flex-direction:column;font-size:14px;font-weight:600}.o-tx small{color:#9fb0cc;font-weight:500;font-size:12px}
+#o-cnt{font-size:34px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+#o-cnt.pop{animation:opop .25s ease-out}@keyframes opop{0%{transform:scale(1.35);color:#FFB020}100%{transform:scale(1)}}
+.opp.hot{background:rgba(255,107,129,.16);border-color:rgba(255,107,129,.55)}.opp.hot #o-msg{color:#FFD1D8}
+@media (prefers-reduced-motion:reduce){#o-cnt.pop{animation:none}}
 #pl-phase{display:none!important}
 #pl-cue{min-height:63px;line-height:21px;transition:none}
 </style></head><body>
@@ -291,6 +297,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <div class="pbar"><button class="ib" id="b-close" aria-label="Workout stoppen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <span id="restchip"></span>
 <button class="ib" id="b-voice" aria-label="Stem uit" style="margin-left:auto;margin-right:8px"></button><button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
+<div class="opp" id="opp" hidden><span class="o-av" id="o-av"></span><span class="o-tx"><small id="o-name"></small><span id="o-msg">Wacht op de start…</span></span><b id="o-cnt">0</b></div>
 <div class="pc"><div class="dots" id="dots"></div><div class="cnt" id="pl-cnt"></div><h2 id="pl-name"></h2></div>
 <div class="stage" id="stage"><button class="pausecov" id="pausecov" aria-label="Doorgaan"><span>Gepauzeerd</span><small>Tik om door te gaan</small></button><div class="cov" id="cov">Geen voorbeeld · Fitboy danst mee</div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
 <svg class="rg" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><circle id="rg-track" cx="150" cy="150" r="142" fill="none" stroke="#1E3A8A" stroke-width="10"/><circle id="rg" cx="150" cy="150" r="142" fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="892.2" stroke-dashoffset="0"/></svg>
@@ -657,7 +664,7 @@ let WL=null,inWorkout=false;
 async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
-function startWorkout(i,cust){if(cust){EX=cust;W.mode="tour";}else{setWk();W.mode="";}wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;W.play=true;$("s-play").classList.remove("is-paused");setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+function startWorkout(i,cust){if(cust){EX=cust;W.mode="tour";}else{setWk();W.mode="";}oppInit();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;W.play=true;$("s-play").classList.remove("is-paused");setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML=fail3D(err);});
  else $("msg").innerHTML=fail3D("module");}
@@ -669,7 +676,7 @@ function fail3D(err){const e=String(err&&err.message||err||"");let why="";
  return `Het 3D-figuur kon niet laden.<br><span style="font-size:13px;opacity:.85">${why||"Onbekende fout."}</span><br><span style="font-size:11px;opacity:.6">${(e+" · "+ua.join(" ")).slice(0,160).replace(/</g,"&lt;")}</span>`;}
 function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(W.i);W.tot=W.rem;
  if(ph==="ready"){const e=EX[W.i];$("s-play").classList.add("rest");$("pl-cnt").innerHTML=`<span class="restlbl">Maak je klaar</span>`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("pl-phase").textContent="Ga alvast in de startpositie staan";$("restchip").innerHTML="";sayN(["first_"+slugb(e)],["start",exKey(e)]);$("rg").setAttribute("stroke","url(#gr)");$("rg-track").setAttribute("stroke","#4a3505");W.fromReady=true;apply3D();return;}const e=EX[W.i],nx=EX[W.i+1];const play=$("s-play");play.classList.toggle("rest",ph==="rest");
- if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayN([rnd("go",3)],W.fromReady?["go"]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
+ if(ph==="work"){if(W.speed<1)W.slow=true;const n=S.set.length;$("pl-cnt").textContent=W.mode==="tour"?`${T_OPP[S.tour.r].r} · 30 seconden`:`${W.i%n+1} van ${n}${nRounds()>1?` · ronde ${e.round}/${nRounds()}`:""}`;$("pl-name").textContent=e.n;$("pl-cue").textContent=e.cue;$("restchip").innerHTML="";sayN([rnd("go",3)],W.fromReady?["go"]:W.i===EX.length-1?["last",exKey(e)]:[exKey(e)]);W.half=false;W.ten=false;W.fromReady=false;}
  else{$("pl-cnt").innerHTML=`<span class="restlbl">Rust</span>`;$("pl-name").textContent="Volgende: "+nx.n;$("pl-cue").textContent=nx.cue;const nr=nx.round!==e.round;$("pl-phase").textContent=nr?`Ronde ${nx.round} begint zo. Even drinken!`:"Even op adem komen";sayN([(nr?"round_":(W.i+1===EX.length-1?"last_":"next_"))+slugb(nx)],nr?[nx.round>=3?"round3":"round2",exKey(nx)]:["rest_next",exKey(nx)]);}
  $("rg").setAttribute("stroke",ph==="work"?"url(#gw)":"url(#gr)");{const n=S.set.length,b0=Math.floor(W.i/n)*n;$("dots").innerHTML=EX.slice(b0,b0+n).map((x,jj)=>{const j=b0+jj;return `<i class="${j<W.i||(j===W.i&&ph==="rest")?"d":j===W.i?"c":""}"></i>`}).join("");}$("rg-track").setAttribute("stroke",ph==="work"?"#1E3A8A":"#4a3505");apply3D();}
 function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];const cu=!!(ex&&EXD[ex.base||ex.k]&&EXD[ex.base||ex.k].custom);$("stage").classList.toggle("custom",cu);if(window.FB3D&&FB3D.ready&&W.play)FB3D.pause(false);if(cu){if(window.FB3D&&FB3D.ready&&FB3D.has("salsa"))FB3D.show({k:"salsa",floor:false,lock:true},false,1);return;}if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,false,W.speed);FB3D.outfit(S.outfit);}
@@ -678,7 +685,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   if(after!==before&&after<=3&&after>0)sig(after===1?"last":"tick");
   if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayN([rnd("half",6)],["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayN([rnd("ten",3)],["ten"]);}}
   if(W.rem<=0){if(W.phase==="ready"){sig("go");enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){if(W.mode==="tour"){tourDone();return;}finish();return;}sig("end");enter("rest");}else{W.i++;sig("go");enter("work");}}}
- const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
+ const tot=W.tot||1;if(W.mode==="tour")oppTick();$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&EXD[EX[W.i].base]&&EXD[EX[W.i].base].custom){$("pl-phase").textContent="";}else if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
 function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();if(!S.days.includes(tIso))S.days.push(tIso);S.rest=S.rest.filter(k=>k!==tIso);S.total++;S.done[S.wk]=(S.done[S.wk]||0)+1;S.minutes+=W.elapsed/60;
@@ -717,13 +724,19 @@ function renderTour(){if(!S.tour||S.tour.over&&!S.tour.show)tourNew();const t=S.
  else{const won=t.res.length===3&&t.res.every(r=>r.me>r.ai);main=`<div class="t-card">${won?`<h2>Toernooiwinnaar! 🏆</h2><p>Je hebt alle AI-tegenstanders verslagen.</p>`:`<h2>Uitgeschakeld</h2><p>${esc(T_OPP[t.res.length-1].n)} was deze keer sterker. Volgende keer beter!</p>`}<button class="cta" id="t-new">Nieuw toernooi</button></div>`;}
  const tb=S.tbest||{};const recs=Object.keys(tb).filter(k=>EXD[k]).map(k=>`<span>${esc(EXD[k].n)} <b>${tb[k]}</b></span>`).join("");
  $("t-body").innerHTML=`<div class="t-rows">${rows}</div>${main}${recs?`<div class="t-recs"><h3>Jouw records (30 s)</h3><div>${recs}</div></div>`:""}<p class="t-note">Je tegenstanders passen zich aan je records aan: hoe beter jij wordt, hoe sterker zij worden.</p>`;
- if($("t-go"))$("t-go").onclick=()=>{const k=t.ex[t.r];startWorkout(0,[Object.assign(exInfo(k),{round:1})]);};
+ if($("t-go"))$("t-go").onclick=()=>{t.ai=tourAI(t.r);save();const k=t.ex[t.r];startWorkout(0,[Object.assign(exInfo(k),{round:1})]);};
  if($("t-new"))$("t-new").onclick=()=>{tourNew();renderTour();};}
+function oppInit(){const el=$("opp");if(W.mode!=="tour"){el.hidden=true;return;}const t=S.tour,o=T_OPP[t.r];el.hidden=false;el.classList.remove("hot","ahead");$("o-av").innerHTML=ART.art("cup",{c:o.c==="gold"?"gold":o.c==="orange"?"orange":"blue",size:36});$("o-name").textContent=o.n+" doet mee";$("o-msg").textContent="Klaar voor de start…";$("o-cnt").textContent="0";W.oc=0;}
+function oppTick(){const t=S.tour;if(!t||!t.ai)return;let c=0;if(W.phase==="work"){const f=Math.min(1,Math.max(0,1-W.rem/(W.tot||1)));c=Math.floor(t.ai*Math.pow(f,0.92)+1e-6);if(f>=1)c=t.ai;}
+ if(c!==W.oc){W.oc=c;const el=$("o-cnt");el.textContent=c;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}
+ const o=T_OPP[t.r],el=$("opp");if(W.phase!=="work")return;const rem=Math.ceil(W.rem);
+ if(rem<=10){el.classList.add("hot");$("o-msg").textContent=rem<=5?`Nog ${rem} sec! Eén extra kan het verschil maken!`:`${o.n} zit al op ${c}. Geef alles!`;}
+ else $("o-msg").textContent=`${o.n} is lekker bezig…`;}
 function tourDone(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();sig("done");W.mode="";const t=S.tour,k=t.ex[t.r],x=T_EX[k];let n=Math.round((S.tbest&&S.tbest[k]||x.n)*0.8);
  const draw=()=>{$("t-body").innerHTML=`<div class="t-card t-score"><small>${T_OPP[t.r].r}</small><h2>Hoeveel ${esc(x.u)} deed je?</h2><p>${x.t||"Tel eerlijk, ook als het tegenvalt."}</p><div class="t-step"><button class="ib" id="t-m" aria-label="Eén minder">−</button><b id="t-n">${n}</b><button class="ib" id="t-p" aria-label="Eén meer">+</button></div><div class="t-q"><button id="t-m5">−5</button><button id="t-p5">+5</button></div><button class="cta" id="t-ok">Bekijk de uitslag</button></div>`;
   const set=v=>{n=Math.max(0,Math.min(200,v));$("t-n").textContent=n;};$("t-m").onclick=()=>set(n-1);$("t-p").onclick=()=>set(n+1);$("t-m5").onclick=()=>set(n-5);$("t-p5").onclick=()=>set(n+5);$("t-ok").onclick=()=>tourReveal(n);};
  show("s-tour");draw();}
-function tourReveal(me){const t=S.tour,r=t.r,k=t.ex[r],ai=tourAI(r);if(me===ai)me=me;const o=T_OPP[r];
+function tourReveal(me){const t=S.tour,r=t.r,k=t.ex[r],ai=t.ai||tourAI(r);t.ai=0;if(me===ai)me=me;const o=T_OPP[r];
  $("t-body").innerHTML=`<div class="t-card t-rev"><small>${o.r}: ${esc(EXD[k].n)}</small><div class="t-board"><div><span>Jij</span><b>${me}</b></div><div><span>${esc(o.n)}</span><b id="t-ai">0</b></div></div><h2 id="t-res">&nbsp;</h2><p id="t-sub">&nbsp;</p><button class="cta" id="t-next" style="visibility:hidden">Verder</button></div>`;
  let v=0;const step=Math.max(1,Math.round(ai/24));const iv=setInterval(()=>{v=Math.min(ai,v+step);$("t-ai").textContent=v;tone(520+v*4,.05,0,.12);if(v>=ai){clearInterval(iv);done();}},55);
  function done(){const win=me>ai,tie=me===ai;S.tbest=S.tbest||{};if(me>(S.tbest[k]||0))S.tbest[k]=me;
