@@ -243,7 +243,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <div class="opt" id="outfits"></div>
 <div class="sec"><h3>Instellingen</h3></div>
 <div class="row"><div><div style="font-weight:600">Leertempo</div><div class="sub">Oefeningen rustiger voordoen</div></div><button class="tog on" id="t-learn" role="switch" aria-checked="true" aria-label="Leertempo"></button></div>
-<div class="row"><div><div style="font-weight:600">Stemcoach</div><div class="sub">Zegt de volgende oefening en telt af</div></div><button class="tog on" id="t-voice" role="switch" aria-checked="true" aria-label="Stemcoach"></button></div>
+<div class="row"><div><div style="font-weight:600">Stemcoach</div><div class="sub">Zegt de volgende oefening. De piepjes blijven altijd aan.</div></div><button class="tog on" id="t-voice" role="switch" aria-checked="true" aria-label="Stemcoach"></button></div>
 <div class="row"><div style="flex:1;min-width:0"><div style="font-weight:600">Stem</div><select id="v-sel" style="margin-top:6px;width:100%;font:500 15px Inter,system-ui;padding:10px;border-radius:12px;background:var(--surface-2);color:var(--ink);border:0"></select><div class="sub" id="v-tip" style="margin-top:6px"></div></div><button class="ib" id="v-test" style="width:auto;padding:0 16px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-weight:600;margin-left:10px">Test</button></div>
 <div class="row"><div><div style="font-weight:600">Korte demo</div><div class="sub">8 seconden per oefening in plaats van 40, om te testen</div></div><button class="tog on" id="t-demo" role="switch" aria-checked="true" aria-label="Korte demo"></button></div>
 <div class="row"><div><div style="font-weight:600">Voortgang wissen</div><div class="sub">Streak en workouts op nul</div></div><button class="ib" style="background:var(--surface-2);color:var(--ink)" id="reset" aria-label="Voortgang wissen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button></div>
@@ -258,7 +258,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <section class="scr play" id="s-play" aria-label="Workout">
 <div class="pbar"><button class="ib" id="b-close" aria-label="Workout stoppen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <span id="restchip"></span>
-<button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
+<button class="ib" id="b-voice" aria-label="Stem uit" style="margin-left:auto;margin-right:8px"></button><button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
 <div class="pc"><div class="dots" id="dots"></div><div class="cnt" id="pl-cnt"></div><h2 id="pl-name"></h2></div>
 <div class="stage" id="stage"><div class="cov" id="cov">Geen voorbeeld · Fitboy danst mee</div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
 <svg class="rg" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><circle id="rg-track" cx="150" cy="150" r="142" fill="none" stroke="#1E3A8A" stroke-width="10"/><circle id="rg" cx="150" cy="150" r="142" fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="892.2" stroke-dashoffset="0"/></svg>
@@ -604,7 +604,12 @@ try{speechSynthesis.onvoiceschanged=renderVoices;}catch(e){}
 function say(t){if(!S.voice)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="nl-NL";u.rate=0.98;u.pitch=1.0;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 $("v-sel").addEventListener("change",e=>{const v=e.target.value;if(v.startsWith("coach:"))S.coach=v.slice(6);else{S.coach="";S.voiceName=v;}save();renderVoices();sayN(["hello"],["hello"],true);});
 $("v-test").addEventListener("click",()=>{sayN(["hello"],["hello"],true);});
-let ac=null;function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(d||.12));}catch(e){}}
+let ac=null;try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+function acx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();}catch(e){}return ac;}
+function tone(f,d,t0,vol){const a=acx();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+.02+(t0||0);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.4,t+.012);g.gain.setValueAtTime(vol||.4,t+Math.max(.02,d-.06));g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+function beep(f,d){tone(f,d||.15);}
+function sig(k){if(k==="tick")tone(660,.16);else if(k==="last")tone(880,.2);else if(k==="end"){tone(880,.14);tone(1175,.45,.16);}else if(k==="go")tone(1047,.35);else if(k==="done"){tone(784,.16);tone(988,.16,.18);tone(1319,.7,.36);}}
+function unlockAudio(){const a=acx();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);}catch(e){}}
 // speler
 const W={i:0,phase:"work",rem:10,play:true,start:0,elapsed:0,speed:1};let raf=0,last=0;
 function setSpeedLabel(){$("b-speed").textContent=W.speed<1?"Leertempo":"Workouttempo";}
@@ -612,7 +617,7 @@ let WL=null,inWorkout=false;
 async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
-function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");beep(660,.01);enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML=fail3D(err);});
  else $("msg").innerHTML=fail3D("module");}
@@ -630,9 +635,9 @@ function enter(ph){W.phase=ph;W.rem=ph==="ready"?5:ph==="work"?WORK():restAfter(
 function apply3D(){const ex=W.phase==="rest"?EX[W.i+1]:EX[W.i];const cu=!!(ex&&EXD[ex.base||ex.k]&&EXD[ex.base||ex.k].custom);$("stage").classList.toggle("custom",cu);if(window.FB3D&&FB3D.ready&&W.play)FB3D.pause(false);if(W.phase==="rest"&&EX[W.i+1]&&EX[W.i].round!==EX[W.i+1].round&&window.FB3D&&FB3D.ready&&FB3D.has("biceps_pose")){FB3D.show({k:"biceps_pose",floor:false,lock:true},false,1);return;}if(cu){if(window.FB3D&&FB3D.ready&&FB3D.has("salsa"))FB3D.show({k:"salsa",floor:false,lock:true},W.phase!=="work",1);return;}if(!window.FB3D||!FB3D.ready||!ex||!FB3D.has(ex.k))return;FB3D.show(ex,W.phase!=="work",W.speed);FB3D.outfit(S.outfit);}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(W.play){const before=Math.ceil(W.rem);W.rem-=dt;W.elapsed+=dt;const after=Math.ceil(W.rem);
-  if(after!==before&&after<=3&&after>0)beep(after===1?880:660);
+  if(after!==before&&after<=3&&after>0)sig(after===1?"last":"tick");
   if(W.phase==="work"){const T=WORK();if(!W.half&&T>=20&&W.rem<=T/2){W.half=true;sayN([rnd("half",6)],["half_"+(1+Math.floor(Math.random()*4))]);}if(!W.ten&&T>=30&&W.rem<=10){W.ten=true;sayN([rnd("ten",3)],["ten"]);}}
-  if(W.rem<=0){if(W.phase==="ready"){enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}enter("rest");}else{W.i++;enter("work");}}}
+  if(W.rem<=0){if(W.phase==="ready"){sig("go");enter("work");}else if(W.phase==="work"){if(W.i>=EX.length-1){finish();return;}sig("end");enter("rest");}else{W.i++;sig("go");enter("work");}}}
  const tot=W.tot||1;$("pl-num").textContent=Math.max(0,Math.ceil(W.rem));$("rg").setAttribute("stroke-dashoffset",(892.2*(1-Math.max(0,W.rem)/tot)).toFixed(1));
  if(W.phase==="work"&&EXD[EX[W.i].base]&&EXD[EX[W.i].base].custom){$("pl-phase").textContent="";}else if(W.phase==="work"&&window.FB3D&&FB3D.ready){$("pl-phase").textContent=FB3D.phase()||"";}else if(W.phase==="work")$("pl-phase").textContent="";
  raf=requestAnimationFrame(tick);}
@@ -651,7 +656,7 @@ function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();i
  $("d-rpe").innerHTML=`<p>Hoe zwaar was het?</p><div class="g"><button data-rpe="1">${ART.art("gauge",{v:1,size:44})}<br>Te licht<small>Meer rondes</small></button><button data-rpe="2">${ART.art("gauge",{v:2,size:44})}<br>Precies goed</button><button data-rpe="3">${ART.art("gauge",{v:3,size:44})}<br>Pittig<small>Goed zo, zo houden</small></button><button data-rpe="4">${ART.art("gauge",{v:4,size:44})}<br>Te zwaar<small>Minder rondes</small></button></div>`;
  const st=streak();$("d-streak").textContent=st;$("d-line").textContent=`${st} ${st===1?"dag":"dagen"} op rij. Tot morgen!`;$("d-ex").textContent=EX.length;$("d-min").textContent=Math.max(1,Math.round(W.elapsed/60));$("d-tot").textContent=S.total;
  $("d-new").innerHTML=nb.map(b=>{const[k,o]=bart(b.k);return `<div class="newbdg">${ART.art(k,Object.assign({size:34},o))} Nieuwe badge: ${b.n}</div>`}).join("<br>");
- show("s-done");{const dk=lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":rnd("done",3);sayN([dk],[lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":"done"]);}beep(990,.25);}
+ show("s-done");{const dk=lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":rnd("done",3);sayN([dk],[lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":"done"]);}sig("done");}
 function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";
  if(v===1){if(S.rounds<3&&li>=RND_LV[S.rounds]){S.rounds++;msg=`Volgende keer doe je ${S.rounds} rondes.`;}
   else msg=S.rounds<3?`Haal level ${RND_LV[S.rounds]+1} voor een extra ronde. Tot die tijd: kies een langere werktijd bij Plan.`:"Je doet al 3 rondes. Kies een langere werktijd bij Plan.";}
@@ -666,6 +671,9 @@ $("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;
 $("b-next").addEventListener("click",()=>{if(W.phase==="ready"){enter("work");return;}if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
 $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else if(W.i>0){W.i--;enter("work");}else enter("work");});
 $("b-close").addEventListener("click",()=>{wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
+$("b-voice").addEventListener("click",()=>{S.voice=!S.voice;save();if(!S.voice){try{AU.pause();speechSynthesis.cancel();}catch(e){}}setVoiceBtn();renderProfile();});
+function setVoiceBtn(){const b=$("b-voice");if(!b)return;b.setAttribute("aria-label",S.voice?"Stem uitzetten":"Stem aanzetten");b.setAttribute("aria-pressed",String(!S.voice));b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>${S.voice?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;}
+setVoiceBtn();
 $("b-speed").addEventListener("click",()=>{W.speed=W.speed<1?1:0.75;setSpeedLabel();window.FB3D&&FB3D.speed(W.speed);});
 window.FBUI={renderPlan};renderPlan();
 }
