@@ -185,11 +185,23 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 .cov{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:none;z-index:2;background:rgba(11,18,32,.75);color:#fff;font:600 12px Inter,system-ui;padding:5px 10px;border-radius:999px;white-space:nowrap}.stage.custom .cov{display:block}
 @media (prefers-reduced-motion:reduce){.herofig{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#b-speed,.row:has(#v-sel){display:none!important}
+#b-voice{margin-left:auto}
+.pausecov{position:absolute;inset:0;z-index:5;border:0;border-radius:50%;background:rgba(8,14,28,.62);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 22px Inter,system-ui;cursor:pointer}
+.pausecov small{font:500 14px Inter,system-ui;color:#cdd6e6}
+.is-paused .pausecov{display:flex}
+.shbg{position:fixed;inset:0;z-index:50;background:rgba(5,9,18,.6);display:flex;align-items:flex-end;justify-content:center}
+.shbg[hidden]{display:none}
+.sheet{width:min(100%,480px);background:#141d31;color:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
+.sheet h3{margin:6px 0 8px;font-size:20px}.sheet p{margin:0 0 18px;color:#aab6cc;font-size:15px;line-height:1.45}
+.sh-ic svg{width:96px;height:68px;border-radius:18px;background:linear-gradient(160deg,#4C8BFF,#2F5FE0)}
+.sh-b{display:grid;gap:10px}
 /* tekst onder de animatie blijft rustig staan */
 #pl-phase{display:none!important}
 #pl-cue{min-height:63px;line-height:21px;transition:none}
 </style></head><body>
 <div class="app" id="app">
+<div class="shbg" id="shbg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <section class="scr on" id="s-plan" aria-label="Plan">
 <div class="hero">
@@ -233,7 +245,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 </section>
 
 <section class="scr" id="s-progress" aria-label="Progress">
-<div class="top"><h1>Progress</h1></div>
+<div class="top"><h1>Voortgang</h1></div>
 <div class="stat"><div class="vt"><b id="p-streak">0</b><span>dagen streak</span></div><div><b id="p-total">0</b><span>workouts</span></div><div><b id="p-min">0</b><span>minuten</span></div></div>
 <div class="sec"><h3>Deze week</h3><div class="bars" id="p-bars"></div><p class="sub" id="p-week"></p><p class="sub">Je hebt 3 hartjes per maand. Mis je een dag, dan kost dat een hartje en blijft je streak staan. Een rustdag kost niks.</p></div>
 <div class="chal"><svg id="journey" viewBox="0 0 340 130" width="100%" aria-hidden="true"></svg><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 17px Outfit,system-ui">7-maanden-challenge</b><span class="sub" id="c-pct"></span></div><div class="tr"><i id="c-bar" style="width:0"></i></div><div class="sub" id="c-line"></div></div>
@@ -254,7 +266,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 
 <nav class="tabs" id="tabs" aria-label="Navigatie">
 <button class="tab on" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Plan</button>
-<button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M12 20V8M19 20V4"/></svg>Progress</button>
+<button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M12 20V8M19 20V4"/></svg>Voortgang</button>
 <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profiel</button>
 </nav>
 
@@ -263,7 +275,7 @@ button:focus-visible{outline:2px solid var(--fb-bright);outline-offset:2px}
 <span id="restchip"></span>
 <button class="ib" id="b-voice" aria-label="Stem uit" style="margin-left:auto;margin-right:8px"></button><button class="ib" id="b-speed" aria-label="Tempo wisselen" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600">Leertempo</button></div>
 <div class="pc"><div class="dots" id="dots"></div><div class="cnt" id="pl-cnt"></div><h2 id="pl-name"></h2></div>
-<div class="stage" id="stage"><div class="cov" id="cov">Geen voorbeeld · Fitboy danst mee</div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
+<div class="stage" id="stage"><button class="pausecov" id="pausecov" aria-label="Doorgaan"><span>Gepauzeerd</span><small>Tik om door te gaan</small></button><div class="cov" id="cov">Geen voorbeeld · Fitboy danst mee</div><canvas id="cv" aria-label="Fitboy doet de oefening voor"></canvas>
 <svg class="rg" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><circle id="rg-track" cx="150" cy="150" r="142" fill="none" stroke="#1E3A8A" stroke-width="10"/><circle id="rg" cx="150" cy="150" r="142" fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="892.2" stroke-dashoffset="0"/></svg>
 <div class="msg" id="msg"><div>Fitboy warmt op…<div class="load"><i id="loadbar"></i></div></div></div></div>
 <div class="phase" id="pl-phase"></div>
@@ -472,8 +484,8 @@ const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem("fitboy")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("fitboy",JSON.stringify(v))}catch(e){}}};
 const DEMO=/[?&]demo/.test(location.search);
 function migrateDef(){if(Array.isArray(S.set)&&PREV_DEFS.includes(S.set.join())){S.set=DEF.slice();S.workT=30;S.restT=10;}}
-let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:true,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
-migrateDef();if((S.v||0)<2){S.demo=false;S.v=2;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=30;if(![10,15,20,30].includes(S.restT))S.restT=10;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
+let S=Object.assign({days:[],rest:[],total:0,minutes:0,outfit:"blauw",learn:false,voice:true,demo:false,wk:"full",done:{},badges:[],set:DEF.slice(),lvlx:{},rounds:1,rpe:[],xp:0,quests:{},tried:[],v:2},store.get());
+migrateDef();if((S.v||0)<2){S.demo=false;S.v=2;}if((S.v||0)<3){S.learn=false;S.v=3;}if(!Array.isArray(S.set)||S.set.length<3||S.set.length>12||!S.set.every(k=>EXD[k]||(S.custom||[]).some(c=>c.id===k)))S.set=DEF.slice();if(![20,30,40,45,60].includes(S.workT))S.workT=30;if(![10,15,20,30].includes(S.restT))S.restT=10;S.xp=S.xp||0;S.lvlx=S.lvlx||{};S.rounds=S.rounds||1;S.rpe=S.rpe||[];S.quests=S.quests||{};S.tried=S.tried||[];
 S.rest=S.rest||[];S.done=S.done||{};S.badges=S.badges||[];S.wk="full";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 S.custom=Array.isArray(S.custom)?S.custom:[];
@@ -575,7 +587,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.del){const k=b.dataset.del;S.custom=S.custom.filter(c=>c.id!==k);mergeCustom();S.set=S.set.map(x=>x===k?"jumping_jacks_2":x);save();setWk();renderEdit();}
  else if(b.dataset.wt){S.workT=+b.dataset.wt;save();setWk();renderEdit();}
  else if(b.dataset.rt){S.restT=+b.dataset.rt;save();setWk();renderEdit();}
- else if(b.dataset.start)startWorkout(+b.dataset.start);
+ else if(b.dataset.start)exSheet(+b.dataset.start);
  else if(b.dataset.outfit){S.outfit=b.dataset.outfit;save();renderProfile();window.FB3D&&FB3D.outfit(S.outfit);}});
 [["t-learn","learn"],["t-voice","voice"],["t-demo","demo"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S[k]=!S[k];save();renderProfile();}));
 $("reset").addEventListener("click",()=>{S.days=[];S.rest=[];S.total=0;S.minutes=0;S.done={};S.badges=[];S.xp=0;S.quests={};S.tried=[];S.lvlx={};S.rounds=1;S.rpe=[];save();renderProgress();});
@@ -623,7 +635,7 @@ let WL=null,inWorkout=false;
 async function wakeOn(){inWorkout=true;try{if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null;});}}catch(e){WL=null;}}
 function wakeOff(){inWorkout=false;try{WL&&WL.release();}catch(e){}WL=null;}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&inWorkout)wakeOn();});
-function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+function startWorkout(i){setWk();wakeOn();W.i=i;W.elapsed=0;W.paused=false;W.slow=false;W.speed=S.learn?0.75:1;W.play=true;$("s-play").classList.remove("is-paused");setSpeedLabel();show("s-play");unlockAudio();setVoiceBtn();enter("ready");W.play=true;$("b-pp").innerHTML=PAUSE;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  if(window.FB3D){$("msg").style.display="";$("loadbar").style.width="0%";}
  if(window.FB3D)FB3D.start($("cv"),p=>{$("loadbar").style.width=Math.round(p*100)+"%";},[...new Set([...EX.map(e=>EXD[e.base]&&EXD[e.base].custom?"salsa":e.k),...(nRounds()>1?["biceps_pose"]:[])])].filter(k=>window.FB_EXD&&window.FB_EXD[k])).then(()=>{$("msg").style.display="none";apply3D();}).catch(err=>{$("msg").innerHTML=fail3D(err);});
  else $("msg").innerHTML=fail3D("module");}
@@ -659,24 +671,30 @@ function finish(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();i
  {let n=0;const el=$("d-xp");el.textContent="+0 XP";$("d-xpl").classList.remove("open");el.onclick=()=>$("d-xpl").classList.toggle("open");const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900);n=Math.round(gain*(1-Math.pow(1-p,3)));el.innerHTML=`+${n} XP<small>Tik voor details</small>`;if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);}
  $("d-fig").innerHTML="";
  confetti();
- $("d-rpe").innerHTML=`<p>Hoe zwaar was het?</p><div class="g"><button data-rpe="1">${ART.art("gauge",{v:1,size:44})}<br>Te licht<small>Meer rondes</small></button><button data-rpe="2">${ART.art("gauge",{v:2,size:44})}<br>Precies goed</button><button data-rpe="3">${ART.art("gauge",{v:3,size:44})}<br>Pittig<small>Goed zo, zo houden</small></button><button data-rpe="4">${ART.art("gauge",{v:4,size:44})}<br>Te zwaar<small>Minder rondes</small></button></div>`;
- const st=streak();$("d-streak").textContent=st;$("d-line").textContent=`${st} ${st===1?"dag":"dagen"} op rij. Tot morgen!`;$("d-ex").textContent=EX.length;$("d-min").textContent=Math.max(1,Math.round(W.elapsed/60));$("d-tot").textContent=S.total;
+ $("d-rpe").innerHTML=`<p>Hoe zwaar was het?</p><div class="g"><button data-rpe="1">${ART.art("gauge",{v:1,size:44})}<br>Te licht<small>Maak het zwaarder</small></button><button data-rpe="2">${ART.art("gauge",{v:2,size:44})}<br>Precies goed</button><button data-rpe="3">${ART.art("gauge",{v:3,size:44})}<br>Pittig<small>Goed zo, zo houden</small></button><button data-rpe="4">${ART.art("gauge",{v:4,size:44})}<br>Te zwaar<small>Maak het lichter</small></button></div>`;
+ const st=streak();$("d-streak").textContent=st;$("d-line").textContent=`${Math.max(1,Math.round(W.elapsed/60))} min · ${EX.length} oefeningen · ${st} ${st===1?"dag":"dagen"} op rij`;$("d-ex").textContent=EX.length;$("d-min").textContent=Math.max(1,Math.round(W.elapsed/60));$("d-tot").textContent=S.total;
  $("d-new").innerHTML=nb.map(b=>{const[k,o]=bart(b.k);return `<div class="newbdg">${ART.art(k,Object.assign({size:34},o))} Nieuwe badge: ${b.n}</div>`}).join("<br>");
  show("s-done");{const dk=lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":rnd("done",3);sayN([dk],[lv1>lv0?"levelup":nb.length?"done_badge":qok?"done_quest":"done"]);}sig("done");}
-function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";
+function rpe(v){S.rpe.push({d:tIso,v});const li=lvIdx(S.xp);let msg="";const WT=[20,30,40,45,60],RT=[10,15,20,30];const wt=S.workT||30,rt=S.restT||10;
  if(v===1){if(S.rounds<3&&li>=RND_LV[S.rounds]){S.rounds++;msg=`Volgende keer doe je ${S.rounds} rondes.`;}
-  else msg=S.rounds<3?`Haal level ${RND_LV[S.rounds]+1} voor een extra ronde. Tot die tijd: kies een langere werktijd bij Plan.`:"Je doet al 3 rondes. Kies een langere werktijd bij Plan.";}
+  else{const n=WT.find(x=>x>wt);if(n){S.workT=n;msg=`Volgende keer ${n} seconden per oefening.`;}else msg="Je zit al op het maximum. Sterk!";}}
  else if(v===4){if(S.rounds>1){S.rounds--;msg=`Volgende keer ${S.rounds} ronde${S.rounds>1?"s":""}.`;}
-  else msg="Kies gerust een kortere werktijd of langere rust bij Plan.";}
+  else{const n=[...WT].reverse().find(x=>x<wt);if(n){S.workT=n;msg=`Volgende keer ${n} seconden per oefening.`;}else{const r=RT.find(x=>x>rt);if(r){S.restT=r;msg=`Volgende keer ${r} seconden rust.`;}else msg="Neem gerust de rust die je nodig hebt.";}}}
  else msg=v===3?"Pittig is precies goed: zo word je sterker. We houden het zo.":"Mooi. We houden het zo.";
  save();setWk();$("d-rpe").innerHTML=`<div class="res">${msg}</div>`;}
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("conf"),r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext("2d");
  const cols=["#C6F432","#4C8BFF","#FFB020","#FF6B81","#FFFFFF"];const P=Array.from({length:50},()=>({x:r.width/2,y:r.height*0.3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();const f=t=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}if(t-t0<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);};requestAnimationFrame(f);}
-$("b-pp").addEventListener("click",()=>{W.play=!W.play;if(!W.play)W.paused=true;sayN([W.play?"resume":"paused"],[W.play?"resume":"paused"]);$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);});
+$("b-pp").addEventListener("click",()=>{const p=W.play;setPause(p);sayN([p?"paused":"resume"],[p?"paused":"resume"]);});
 $("b-next").addEventListener("click",()=>{if(W.phase==="ready"){enter("work");return;}if(W.phase==="rest"){W.i++;enter("work");}else if(W.i>=EX.length-1)finish();else enter("rest");});
 $("b-prev").addEventListener("click",()=>{if(W.phase==="rest")enter("work");else if(W.i>0){W.i--;enter("work");}else enter("work");});
-$("b-close").addEventListener("click",()=>{wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel()}catch(e){}tab("plan");});
+function sheet(html){$("sheet").innerHTML=html;$("shbg").hidden=false;}
+function hideSheet(){$("shbg").hidden=true;}
+function exSheet(i){const k=S.set[i];const e=exInfo(k);sheet(`<div class="sh-ic"><svg viewBox="0 0 120 84" aria-hidden="true">${xi(k)}</svg></div><h3>${esc(e.n)}</h3><p>${esc(e.cue||"")}</p><div class="sh-b"><button class="cta" id="sh-start">Start vanaf hier</button><button class="restbtn" id="sh-close">Sluiten</button></div>`);$("sh-start").onclick=()=>{hideSheet();startWorkout(i);};$("sh-close").onclick=hideSheet;}
+function stopNow(){wakeOff();cancelAnimationFrame(raf);window.FB3D&&FB3D.stop();try{speechSynthesis.cancel();AU.pause();}catch(e){}hideSheet();tab("plan");}
+function setPause(p){W.play=!p;if(p)W.paused=true;$("b-pp").innerHTML=W.play?PAUSE:PLAY;$("b-pp").setAttribute("aria-label",W.play?"Pauze":"Doorgaan");window.FB3D&&FB3D.pause(!W.play);$("s-play").classList.toggle("is-paused",!W.play);}
+$("b-close").addEventListener("click",()=>{const was=W.play;setPause(true);sheet(`<h3>Workout stoppen?</h3><p>Je voortgang van deze workout telt dan niet mee.</p><div class="sh-b"><button class="cta" id="sh-go">Doorgaan</button><button class="restbtn" id="sh-stop">Stoppen</button></div>`);$("sh-go").onclick=()=>{hideSheet();if(was)setPause(false);};$("sh-stop").onclick=stopNow;});
+$("pausecov").addEventListener("click",()=>{setPause(false);sayN(["resume"],["resume"]);});
 $("b-voice").addEventListener("click",()=>{S.voice=!S.voice;save();if(!S.voice){try{AU.pause();speechSynthesis.cancel();}catch(e){}}setVoiceBtn();renderProfile();});
 function setVoiceBtn(){const b=$("b-voice");if(!b)return;b.setAttribute("aria-label",S.voice?"Stem uitzetten":"Stem aanzetten");b.setAttribute("aria-pressed",String(!S.voice));b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>${S.voice?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;}
 setVoiceBtn();
